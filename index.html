@@ -1,0 +1,2251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shopee PH Live Promo & Voucher Hub</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'] },
+          colors: {
+            shopee: {
+              DEFAULT: '#EE4D2D',
+              dark: '#D73211',
+              light: '#FFF1EE',
+              accent: '#FF7337'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    .pulse-dot {
+      animation: pulseRing 1.8s infinite;
+    }
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); }
+      70% { box-shadow: 0 0 0 8px rgba(34, 197, 94, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+    }
+    .pulse-orange {
+      animation: pulseOrange 1.8s infinite;
+    }
+    @keyframes pulseOrange {
+      0% { box-shadow: 0 0 0 0 rgba(238, 77, 45, 0.65); }
+      70% { box-shadow: 0 0 0 8px rgba(238, 77, 45, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(238, 77, 45, 0); }
+    }
+    .toast-enter {
+      animation: slideIn 0.28s ease-out forwards;
+    }
+    @keyframes slideIn {
+      from { transform: translateY(-12px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .tab-scroll::-webkit-scrollbar { height: 4px; }
+    .tab-scroll::-webkit-scrollbar-thumb { background: rgba(156,163,175,0.4); border-radius: 999px; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200">
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-[calc(100%-2rem)] pointer-events-none"></div>
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-shopee to-shopee-accent text-white flex items-center justify-center shrink-0 shadow-sm">
+          <i data-lucide="zap" class="w-5 h-5"></i>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <h1 class="font-bold text-base sm:text-lg tracking-tight truncate">Shopee PH Live Hub</h1>
+            <span id="feedModeBadge" class="hidden sm:inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300">
+              <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+              Preview Stream
+            </span>
+          </div>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+            <span id="liveClock">Loading PHT...</span>
+            <span>·</span>
+            <span>Asia/Manila</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button id="simulateDropBtn" title="Trigger a sample live promo drop alert" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg bg-shopee-light dark:bg-shopee/20 text-shopee hover:bg-shopee hover:text-white transition text-xs font-semibold">
+          <i data-lucide="radio" class="w-3.5 h-3.5"></i>
+          <span class="hidden md:inline">Test Live Drop</span>
+        </button>
+
+        <button id="soundToggleBtn" title="Toggle alert chime sound" class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition text-slate-600 dark:text-slate-300">
+          <i data-lucide="volume-2" class="w-4 h-4"></i>
+        </button>
+
+        <button id="notifyToggleBtn" title="Enable browser push notifications" class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition text-slate-600 dark:text-slate-300 relative">
+          <i data-lucide="bell" class="w-4 h-4"></i>
+          <span id="alertCountBadge" class="hidden absolute -top-1 -right-1 min-w-[16px] h-4 px-1 rounded-full bg-shopee text-white text-[10px] font-bold flex items-center justify-center">0</span>
+        </button>
+
+        <button id="themeToggleBtn" title="Toggle dark mode" class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition text-slate-600 dark:text-slate-300">
+          <i data-lucide="moon" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-5 space-y-5">
+
+    <!-- Hero Countdown Banner -->
+    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#EE4D2D] via-[#F25C30] to-[#FF7337] text-white shadow-lg">
+      <div class="absolute -right-12 -top-12 w-56 h-56 rounded-full bg-white/10 pointer-events-none"></div>
+      <div class="absolute right-20 -bottom-16 w-40 h-40 rounded-full bg-white/10 pointer-events-none"></div>
+
+      <div class="relative p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+        <div class="space-y-2 max-w-2xl">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/20 backdrop-blur text-xs font-semibold">
+              <span class="w-2 h-2 rounded-full bg-green-300 pulse-dot"></span>
+              <span id="heroEventBadge">LIVE NOW: Dec 26–31 Payday Sale</span>
+            </span>
+            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-black/20 text-xs font-medium">
+              Next Drop: Midnight 12:00 AM PHT
+            </span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight">
+            <span id="heroTitle">1.1 New Year Sale Countdown</span>
+          </h2>
+          <p class="text-sm text-white/90 leading-relaxed">
+            Track Shopee PH payday promos, ₱0 min-spend free shipping refreshes, ShopeePay load/bills offers, and upcoming double-date events in real time.
+          </p>
+          <div class="flex flex-wrap items-center gap-2 pt-1">
+            <a href="https://shopee.ph/m/payday-sale" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white text-shopee font-semibold text-xs sm:text-sm hover:bg-slate-100 transition shadow-sm">
+              <i data-lucide="external-link" class="w-4 h-4"></i>
+              Open Payday Sale
+            </a>
+            <a href="https://shopee.ph/m/daily-free-shipping" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/30 text-white font-semibold text-xs sm:text-sm transition">
+              <i data-lucide="truck" class="w-4 h-4"></i>
+              Free Shipping Hub
+            </a>
+            <a href="https://shopee.ph/m/1-1" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/30 text-white font-semibold text-xs sm:text-sm transition">
+              <i data-lucide="sparkles" class="w-4 h-4"></i>
+              1.1 Sale Sneak Peek
+            </a>
+          </div>
+        </div>
+
+        <!-- Live Countdown Grid -->
+        <div class="flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0">
+          <div class="bg-black/20 backdrop-blur-sm rounded-xl p-3.5 border border-white/15">
+            <p class="text-[11px] uppercase tracking-wider text-white/80 font-semibold mb-2 flex items-center gap-1.5">
+              <i data-lucide="timer" class="w-3.5 h-3.5"></i>
+              <span id="heroCountdownLabel">1.1 Sale Starts In</span>
+            </p>
+            <div class="grid grid-cols-4 gap-2 text-center">
+              <div class="bg-white/15 rounded-lg px-2.5 py-1.5 min-w-[54px]">
+                <div id="cdDays" class="text-xl sm:text-2xl font-extrabold tabular-nums">00</div>
+                <div class="text-[10px] uppercase text-white/80">Days</div>
+              </div>
+              <div class="bg-white/15 rounded-lg px-2.5 py-1.5 min-w-[54px]">
+                <div id="cdHours" class="text-xl sm:text-2xl font-extrabold tabular-nums">00</div>
+                <div class="text-[10px] uppercase text-white/80">Hrs</div>
+              </div>
+              <div class="bg-white/15 rounded-lg px-2.5 py-1.5 min-w-[54px]">
+                <div id="cdMins" class="text-xl sm:text-2xl font-extrabold tabular-nums">00</div>
+                <div class="text-[10px] uppercase text-white/80">Min</div>
+              </div>
+              <div class="bg-white/15 rounded-lg px-2.5 py-1.5 min-w-[54px]">
+                <div id="cdSecs" class="text-xl sm:text-2xl font-extrabold tabular-nums">00</div>
+                <div class="text-[10px] uppercase text-white/80">Sec</div>
+              </div>
+            </div>
+          </div>
+          <div class="flex items-center justify-between gap-3 bg-white/15 rounded-xl px-3.5 py-2 text-xs">
+            <span class="flex items-center gap-1.5 font-medium">
+              <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+              Next Midnight Refresh:
+            </span>
+            <span id="midnightCountdown" class="font-bold tabular-nums">--:--:--</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Status / KPI Quick Row -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+      <div class="bg-white dark:bg-slate-900 rounded-xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Active Promos</span>
+          <i data-lucide="ticket" class="w-4 h-4 text-shopee"></i>
+        </div>
+        <div id="kpiActiveCount" class="text-2xl font-extrabold mt-1">0</div>
+        <div class="text-[11px] text-emerald-600 dark:text-emerald-400 font-medium mt-0.5">Filtered live feed</div>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Saved Vouchers</span>
+          <i data-lucide="bookmark" class="w-4 h-4 text-blue-500"></i>
+        </div>
+        <div id="kpiSavedCount" class="text-2xl font-extrabold mt-1">0</div>
+        <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Ready for checkout</div>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Event Reminders</span>
+          <i data-lucide="alarm-clock" class="w-4 h-4 text-amber-500"></i>
+        </div>
+        <div id="kpiReminderCount" class="text-2xl font-extrabold mt-1">0</div>
+        <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Alerts enabled</div>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Auto-Monitor</span>
+          <span id="monitorDot" class="w-2.5 h-2.5 rounded-full bg-emerald-500 pulse-dot"></span>
+        </div>
+        <div class="flex items-center justify-between mt-1">
+          <span id="kpiMonitorStatus" class="text-lg font-extrabold text-emerald-600 dark:text-emerald-400">Running</span>
+          <button id="toggleMonitorBtn" class="text-[11px] font-semibold px-2 py-1 rounded-md bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition">Pause</button>
+        </div>
+        <div id="kpiLastCheck" class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Waiting for next tick</div>
+      </div>
+    </section>
+
+    <!-- Navigation Tabs -->
+    <nav class="flex items-center gap-1.5 overflow-x-auto tab-scroll pb-1 border-b border-slate-200 dark:border-slate-800">
+      <button data-tab="feed" class="tab-btn active inline-flex items-center gap-2 px-4 py-2.5 rounded-t-xl text-sm font-semibold whitespace-nowrap border-b-2 border-shopee text-shopee bg-white dark:bg-slate-900">
+        <i data-lucide="zap" class="w-4 h-4"></i>
+        Live Feed
+      </button>
+      <button data-tab="calendar" class="tab-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-t-xl text-sm font-medium whitespace-nowrap border-b-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200">
+        <i data-lucide="calendar-days" class="w-4 h-4"></i>
+        Sale Calendar
+      </button>
+      <button data-tab="stacker" class="tab-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-t-xl text-sm font-medium whitespace-nowrap border-b-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200">
+        <i data-lucide="calculator" class="w-4 h-4"></i>
+        Saved &amp; Stacker
+      </button>
+      <button data-tab="alerts" class="tab-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-t-xl text-sm font-medium whitespace-nowrap border-b-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200">
+        <i data-lucide="activity" class="w-4 h-4"></i>
+        Alert Log
+        <span id="tabAlertCount" class="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200">0</span>
+      </button>
+      <button data-tab="fbqueue" class="tab-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-t-xl text-sm font-medium whitespace-nowrap border-b-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200">
+        <i data-lucide="share-2" class="w-4 h-4"></i>
+        FB Post Studio
+        <span id="tabFbPendingCount" class="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300">0</span>
+      </button>
+      <button data-tab="connect" class="tab-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-t-xl text-sm font-medium whitespace-nowrap border-b-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200">
+        <i data-lucide="plug" class="w-4 h-4"></i>
+        Live Feed Setup
+      </button>
+    </nav>
+
+    <!-- TAB 1: LIVE FEED -->
+    <section id="tab-feed" class="tab-panel space-y-4">
+      <!-- Filters & Search -->
+      <div class="bg-white dark:bg-slate-900 rounded-xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+        <div class="flex flex-col md:flex-row gap-3">
+          <div class="relative flex-1">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+            <input id="searchInput" type="text" placeholder="Search promos, vouchers, load deals, ShopeePay, Mall..." class="w-full pl-9 pr-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-shopee/40 focus:border-shopee" />
+          </div>
+          <div class="flex items-center gap-2">
+            <select id="sortSelect" class="px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-shopee/40">
+              <option value="featured">Sort: Featured / Urgent</option>
+              <option value="newest">Sort: Newest Drop</option>
+              <option value="category">Sort: Category</option>
+            </select>
+            <button id="addCustomPromoBtn" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-sm font-semibold hover:opacity-90 transition whitespace-nowrap">
+              <i data-lucide="plus" class="w-4 h-4"></i>
+              Add Promo
+            </button>
+          </div>
+        </div>
+
+        <div id="categoryChips" class="flex flex-wrap gap-2">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- Notice Banner -->
+      <div class="flex items-start gap-2.5 p-3.5 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/50 text-amber-900 dark:text-amber-200 text-xs">
+        <i data-lucide="info" class="w-4 h-4 shrink-0 mt-0.5 text-amber-600 dark:text-amber-400"></i>
+        <p>
+          <strong>Data note:</strong> Seeded with verified Shopee PH promo schedules as of late Dec 2026. Automatic drop alerts currently use a local preview monitor until you connect your own public HTTPS JSON feed in the <strong>Live Feed Setup</strong> tab. Always confirm final voucher quotas and terms at Shopee checkout.
+        </p>
+      </div>
+
+      <!-- Promo Cards Grid -->
+      <div id="promoGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+
+    <!-- TAB 2: SALE CALENDAR -->
+    <section id="tab-calendar" class="tab-panel hidden space-y-4">
+      <div class="bg-white dark:bg-slate-900 rounded-xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+          <div>
+            <h3 class="text-lg font-bold">Shopee PH Auto-Rolling Sale Calendar (Updates Every Month Forever)</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Toggle reminders to track upcoming payday drops, double-date sales, and seasonal events.</p>
+          </div>
+          <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-shopee-light dark:bg-shopee/20 text-shopee self-start">
+            Tip: Best vouchers drop 12 AM–2 AM PHT
+          </span>
+        </div>
+
+        <div id="calendarList" class="space-y-3">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: SAVED & STACKER -->
+    <section id="tab-stacker" class="tab-panel hidden space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Checkout Voucher Stacker Calculator -->
+        <div class="lg:col-span-5 bg-white dark:bg-slate-900 rounded-xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4 h-fit">
+          <div>
+            <h3 class="text-lg font-bold flex items-center gap-2">
+              <i data-lucide="calculator" class="w-5 h-5 text-shopee"></i>
+              Voucher Stacker Calculator
+            </h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Compare your real final wallet total before checking out.</p>
+          </div>
+
+          <div class="space-y-3">
+            <div>
+              <label class="text-xs font-semibold text-slate-600 dark:text-slate-300 block mb-1">Item Subtotal (₱)</label>
+              <input id="calcSubtotal" type="number" min="0" step="1" value="1200" class="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-shopee/40" />
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="text-xs font-semibold text-slate-600 dark:text-slate-300 block mb-1">Shipping Fee (₱)</label>
+                <input id="calcShipping" type="number" min="0" step="1" value="65" class="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-shopee/40" />
+              </div>
+              <div>
+                <label class="text-xs font-semibold text-slate-600 dark:text-slate-300 block mb-1">Free Shipping Cap (₱)</label>
+                <input id="calcShipOff" type="number" min="0" step="1" value="65" class="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-shopee/40" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="text-xs font-semibold text-slate-600 dark:text-slate-300 block mb-1">Platform / Mall Off (₱)</label>
+                <input id="calcPlatformOff" type="number" min="0" step="1" value="150" class="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-shopee/40" />
+              </div>
+              <div>
+                <label class="text-xs font-semibold text-slate-600 dark:text-slate-300 block mb-1">Shop Voucher Off (₱)</label>
+                <input id="calcShopOff" type="number" min="0" step="1" value="50" class="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-shopee/40" />
+              </div>
+            </div>
+
+            <div>
+              <label class="text-xs font-semibold text-slate-600 dark:text-slate-300 block mb-1">Shopee Coins Applied (₱1 = 1 coin)</label>
+              <input id="calcCoins" type="number" min="0" step="1" value="80" class="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-shopee/40" />
+            </div>
+
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              <button data-preset="fs" class="calc-preset text-[11px] font-semibold px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-shopee-light hover:text-shopee transition">₱115 FS Cap</button>
+              <button data-preset="mall1k" class="calc-preset text-[11px] font-semibold px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-shopee-light hover:text-shopee transition">Mall ₱1,000 Off</button>
+              <button data-preset="shake" class="calc-preset text-[11px] font-semibold px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-shopee-light hover:text-shopee transition">VIP 80 Coins</button>
+              <button data-preset="reset" class="calc-preset text-[11px] font-semibold px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition">Reset</button>
+            </div>
+          </div>
+
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-800/70 p-4 border border-slate-200 dark:border-slate-700 space-y-2">
+            <div class="flex justify-between text-xs text-slate-600 dark:text-slate-300">
+              <span>Original Total (Item + Ship)</span>
+              <span id="calcOrigTotal" class="font-medium tabular-nums">₱0.00</span>
+            </div>
+            <div class="flex justify-between text-xs text-emerald-600 dark:text-emerald-400">
+              <span>Total Savings Stacked</span>
+              <span id="calcSavings" class="font-bold tabular-nums">-₱0.00</span>
+            </div>
+            <div class="border-t border-slate-200 dark:border-slate-700 pt-2 flex justify-between items-baseline">
+              <span class="text-sm font-bold">Estimated Checkout Total</span>
+              <span id="calcFinalTotal" class="text-2xl font-extrabold text-shopee tabular-nums">₱0.00</span>
+            </div>
+            <div id="calcDiscountPct" class="text-[11px] text-slate-500 dark:text-slate-400 text-right">0% total discount</div>
+          </div>
+        </div>
+
+        <!-- Bookmarked Vouchers -->
+        <div class="lg:col-span-7 bg-white dark:bg-slate-900 rounded-xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="text-lg font-bold">Saved Vouchers &amp; Promos</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Your bookmarked deals for fast access on sale days.</p>
+            </div>
+            <button id="clearSavedBtn" class="text-xs font-semibold text-slate-500 hover:text-red-500 transition">Clear Saved</button>
+          </div>
+          <div id="savedList" class="space-y-3">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: ALERT LOG -->
+    <section id="tab-alerts" class="tab-panel hidden space-y-4">
+      <div class="bg-white dark:bg-slate-900 rounded-xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h3 class="text-lg font-bold">Real-Time Drop &amp; Alert History</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Every live promo alert, reminder trigger, and feed update logged here.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="simulateDropBtn2" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-shopee text-white text-xs font-semibold hover:bg-shopee-dark transition">
+              <i data-lucide="radio" class="w-3.5 h-3.5"></i>
+              Simulate New Drop
+            </button>
+            <button id="clearAlertsBtn" class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+              Clear Log
+            </button>
+          </div>
+        </div>
+
+        <div id="alertLogList" class="space-y-2.5">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB: FB POST STUDIO -->
+    <section id="tab-fbqueue" class="tab-panel hidden space-y-4">
+      <div class="bg-white dark:bg-slate-900 rounded-xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div>
+            <h3 class="text-lg font-bold flex items-center gap-2">
+              <span class="w-7 h-7 rounded-lg bg-blue-600 text-white inline-flex items-center justify-center"><i data-lucide="facebook" class="w-4 h-4"></i></span>
+              Ready-to-Post Facebook Page Studio
+            </h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Generate honest, audience-trusted captions for every promo, voucher, and event—or build one Daily Round-Up post.</p>
+          </div>
+          <button id="openRoundupBtn" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold transition shadow-sm shrink-0">
+            <i data-lucide="sparkles" class="w-4 h-4"></i>
+            Generate Daily Round-Up Post
+          </button>
+        </div>
+
+        <!-- Page Branding Settings -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+          <div>
+            <label class="text-[11px] font-semibold text-slate-600 dark:text-slate-300 block mb-1">Your FB Page Name (auto sign-off)</label>
+            <input id="fbPageNameInput" type="text" placeholder="e.g., Tipid Finds PH" class="w-full px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs focus:outline-none focus:ring-2 focus:ring-blue-500/40" />
+          </div>
+          <div>
+            <label class="text-[11px] font-semibold text-slate-600 dark:text-slate-300 block mb-1">Default Link / Affiliate Link (optional)</label>
+            <input id="fbDefaultLinkInput" type="url" placeholder="https://shopee.ph/... (leave blank to use promo link)" class="w-full px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs focus:outline-none focus:ring-2 focus:ring-blue-500/40" />
+          </div>
+          <div>
+            <label class="text-[11px] font-semibold text-slate-600 dark:text-slate-300 block mb-1">Default Caption Style</label>
+            <select id="fbDefaultToneSelect" class="w-full px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs focus:outline-none focus:ring-2 focus:ring-blue-500/40">
+              <option value="trustworthy">Friendly &amp; Trustworthy (EN)</option>
+              <option value="taglish">Taglish / Pinoy Page Style</option>
+              <option value="short">Short &amp; Direct Alert</option>
+              <option value="detailed">Detailed Value Breakdown</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Filter Buttons -->
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap gap-1.5">
+            <button data-fbfilter="all" class="fb-filter-btn px-3 py-1 rounded-full text-xs font-semibold bg-blue-600 text-white">All Items</button>
+            <button data-fbfilter="pending" class="fb-filter-btn px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Not Posted Yet</button>
+            <button data-fbfilter="posted" class="fb-filter-btn px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Posted</button>
+          </div>
+          <span id="fbQueueSummary" class="text-[11px] text-slate-500 dark:text-slate-400">0 ready</span>
+        </div>
+
+        <div id="fbQueueList" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: LIVE FEED SETUP -->
+    <section id="tab-connect" class="tab-panel hidden space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <!-- Connect Public HTTPS JSON Feed -->
+        <div class="bg-white dark:bg-slate-900 rounded-xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+          <div>
+            <h3 class="text-lg font-bold flex items-center gap-2">
+              <i data-lucide="wifi" class="w-5 h-5 text-shopee"></i>
+              Connect a Custom Live Feed URL
+            </h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+              Point this dashboard to a public CORS-enabled HTTPS JSON endpoint (e.g., your own Shopee Affiliate Open API proxy, RSS-to-JSON service, or scheduled GitHub JSON feed) to poll real updates automatically.
+            </p>
+          </div>
+
+          <div class="space-y-3">
+            <div>
+              <label class="text-xs font-semibold text-slate-600 dark:text-slate-300 block mb-1">HTTPS JSON Feed URL</label>
+              <input id="feedUrlInput" type="url" placeholder="https://example.com/shopee-ph-promos.json" class="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-shopee/40" />
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="text-xs font-semibold text-slate-600 dark:text-slate-300 block mb-1">Poll Interval</label>
+                <select id="pollIntervalSelect" class="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm">
+                  <option value="15">Every 15 seconds</option>
+                  <option value="30" selected>Every 30 seconds</option>
+                  <option value="60">Every 60 seconds</option>
+                  <option value="300">Every 5 minutes</option>
+                </select>
+              </div>
+              <div class="flex items-end">
+                <button id="connectFeedBtn" class="w-full py-2 px-3 rounded-lg bg-shopee hover:bg-shopee-dark text-white text-sm font-semibold transition">
+                  Connect &amp; Fetch
+                </button>
+              </div>
+            </div>
+            <div class="flex items-center justify-between pt-1">
+              <span id="feedStatusText" class="text-xs text-slate-500 dark:text-slate-400">Currently using built-in preview feed.</span>
+              <button id="disconnectFeedBtn" class="text-xs font-semibold text-red-500 hover:underline hidden">Disconnect</button>
+            </div>
+          </div>
+
+          <hr class="border-slate-200 dark:border-slate-800" />
+
+          <div class="space-y-2.5">
+            <h4 class="text-sm font-bold">Import / Paste JSON Promos</h4>
+            <div class="flex flex-wrap gap-2">
+              <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold cursor-pointer hover:bg-slate-100 dark:hover:bg-slate-700 transition">
+                <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+                Upload .json File
+                <input id="jsonFileInput" type="file" accept=".json,application/json" class="hidden" />
+              </label>
+              <button id="exportJsonBtn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-700 transition">
+                <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                Export Current Data
+              </button>
+            </div>
+            <textarea id="jsonPasteInput" rows="4" placeholder='[{"id":"custom-1","title":"My Custom Voucher","category":"Free Shipping","badge":"LIVE","discountText":"₱100 Off","minSpend":"₱499","validUntil":"2027-01-01","status":"Active","url":"https://shopee.ph"}]' class="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-shopee/40"></textarea>
+            <button id="importJsonPasteBtn" class="px-3.5 py-2 rounded-lg bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-semibold hover:opacity-90 transition">
+              Import Pasted JSON
+            </button>
+          </div>
+        </div>
+
+        <!-- JSON Schema & Integration Guide -->
+        <div class="bg-white dark:bg-slate-900 rounded-xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-bold">Expected JSON Schema</h3>
+            <button id="copySchemaBtn" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-semibold transition">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+              Copy Sample
+            </button>
+          </div>
+          <pre id="schemaSample" class="p-3.5 rounded-xl bg-slate-900 text-emerald-300 text-xs overflow-x-auto leading-relaxed"><code>[
+  {
+    "id": "shopee-1-1-fs",
+    "title": "1.1 Free Shipping ₱0 Min Spend",
+    "category": "Free Shipping",
+    "badge": "HOT",
+    "discountText": "Up to ₱115 Off",
+    "minSpend": "₱0 Min Spend",
+    "code": "CLAIM-IN-APP",
+    "validUntil": "2027-01-02",
+    "status": "Upcoming",
+    "description": "Hourly midnight refresh for 1.1 Sale.",
+    "url": "https://shopee.ph/m/1-1"
+  }
+]</code></pre>
+
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-2 text-xs text-slate-600 dark:text-slate-300">
+            <div class="font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
+              <i data-lucide="shield-check" class="w-4 h-4 text-emerald-500"></i>
+              How to get true live Shopee data
+            </div>
+            <p>Shopee doesn't provide an unauthenticated public browser feed. To automate live alerts cleanly, you can:</p>
+            <ul class="list-disc pl-4 space-y-1">
+              <li>Apply for the <strong>Shopee Affiliate Open API</strong> (GraphQL) to pull live offers and promos legally.</li>
+              <li>Run a small Python/Node script on a scheduler (e.g., GitHub Actions every 30 min) that writes a static <code>promos.json</code> file and paste its public HTTPS link here.</li>
+              <li>Use Shopee's official app push notifications + this hub's <strong>Add Promo</strong> / <strong>Voucher Stacker</strong> to track deadlines and final prices.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Add Custom Promo Modal -->
+  <div id="customPromoModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full p-5 border border-slate-200 dark:border-slate-800 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-bold">Add Custom Promo / Voucher</h3>
+        <button id="closeModalBtn" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <form id="customPromoForm" class="space-y-3">
+        <div>
+          <label class="text-xs font-semibold block mb-1">Promo Title *</label>
+          <input id="cpTitle" required type="text" placeholder="e.g., Shopee Mall 20% Off Tech" class="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="text-xs font-semibold block mb-1">Category</label>
+            <select id="cpCategory" class="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm">
+              <option>Free Shipping</option>
+              <option>Coins &amp; VIP</option>
+              <option>Shopee Mall</option>
+              <option>Load &amp; Bills</option>
+              <option>Payday / Events</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-xs font-semibold block mb-1">Discount Text *</label>
+            <input id="cpDiscount" required type="text" placeholder="e.g., ₱500 Off" class="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="text-xs font-semibold block mb-1">Min Spend</label>
+            <input id="cpMinSpend" type="text" placeholder="e.g., ₱1,500" class="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm" />
+          </div>
+          <div>
+            <label class="text-xs font-semibold block mb-1">Voucher Code (optional)</label>
+            <input id="cpCode" type="text" placeholder="e.g., CLAIM-IN-APP" class="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm" />
+          </div>
+        </div>
+        <div>
+          <label class="text-xs font-semibold block mb-1">Valid Until</label>
+          <input id="cpValidUntil" type="date" value="2027-01-01" class="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm" />
+        </div>
+        <div>
+          <label class="text-xs font-semibold block mb-1">Details / Notes</label>
+          <textarea id="cpDesc" rows="2" placeholder="Stackable with Free Shipping..." class="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm"></textarea>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" id="cancelModalBtn" class="px-4 py-2 rounded-lg border border-slate-200 dark:border-slate-700 text-sm font-semibold">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-lg bg-shopee hover:bg-shopee-dark text-white text-sm font-semibold">Save &amp; Alert</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Ready-to-Post Facebook Caption Modal -->
+  <div id="fbPostModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-2xl w-full max-h-[90vh] flex flex-col border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <span class="w-6 h-6 rounded-md bg-blue-600 text-white inline-flex items-center justify-center shrink-0"><i data-lucide="facebook" class="w-3.5 h-3.5"></i></span>
+            <h3 id="fbModalTitle" class="font-bold text-base truncate">Ready-to-Post Facebook Caption</h3>
+          </div>
+          <p id="fbModalSubtitle" class="text-[11px] text-slate-500 dark:text-slate-400 truncate mt-0.5">Customize tone, add trust disclaimers, then copy straight to your page.</p>
+        </div>
+        <button id="closeFbModalBtn" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 shrink-0">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="p-5 overflow-y-auto space-y-4 flex-1">
+        <!-- Tone selector -->
+        <div class="space-y-1.5">
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Caption Style</span>
+          <div class="flex flex-wrap gap-1.5">
+            <button data-tone="trustworthy" class="fb-tone-btn px-3 py-1.5 rounded-lg text-xs font-semibold border transition">Friendly &amp; Trustworthy</button>
+            <button data-tone="taglish" class="fb-tone-btn px-3 py-1.5 rounded-lg text-xs font-semibold border transition">Taglish / Pinoy Viral</button>
+            <button data-tone="short" class="fb-tone-btn px-3 py-1.5 rounded-lg text-xs font-semibold border transition">Short &amp; Direct</button>
+            <button data-tone="detailed" class="fb-tone-btn px-3 py-1.5 rounded-lg text-xs font-semibold border transition">Detailed Breakdown</button>
+          </div>
+        </div>
+
+        <!-- Trust & Engagement Toggles -->
+        <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs">
+          <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+            <input id="fbOptDisclaimer" type="checkbox" checked class="rounded border-slate-300 text-blue-600 focus:ring-blue-500" />
+            <span>Add "Check T&amp;C" trust note</span>
+          </label>
+          <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+            <input id="fbOptCta" type="checkbox" checked class="rounded border-slate-300 text-blue-600 focus:ring-blue-500" />
+            <span>Include comment/save CTA</span>
+          </label>
+          <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+            <input id="fbOptHashtags" type="checkbox" checked class="rounded border-slate-300 text-blue-600 focus:ring-blue-500" />
+            <span>Include hashtags</span>
+          </label>
+          <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+            <input id="fbOptLink" type="checkbox" checked class="rounded border-slate-300 text-blue-600 focus:ring-blue-500" />
+            <span>Include link</span>
+          </label>
+        </div>
+
+        <!-- Editable Caption Textarea -->
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between">
+            <label for="fbCaptionTextarea" class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Preview &amp; Edit Before Posting</label>
+            <span id="fbCharCount" class="text-[11px] text-slate-400 tabular-nums">0 chars</span>
+          </div>
+          <textarea id="fbCaptionTextarea" rows="12" class="w-full p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-sm leading-relaxed focus:outline-none focus:ring-2 focus:ring-blue-500/40"></textarea>
+        </div>
+      </div>
+
+      <div class="px-5 py-3.5 bg-slate-50 dark:bg-slate-800/60 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+        <button id="fbMarkPostedBtn" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          <i data-lucide="check-circle" class="w-4 h-4 text-emerald-500"></i>
+          <span id="fbMarkPostedLabel">Mark as Posted</span>
+        </button>
+        <div class="flex items-center gap-2">
+          <button id="fbDownloadTxtBtn" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            <i data-lucide="download" class="w-4 h-4"></i>
+            .txt
+          </button>
+          <button id="fbCopyBtn" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold transition shadow-sm">
+            <i data-lucide="copy" class="w-4 h-4"></i>
+            Copy FB Post
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="max-w-7xl mx-auto px-4 sm:px-6 py-6 text-center text-xs text-slate-400 dark:text-slate-500">
+    Shopee PH Live Promo &amp; Voucher Hub · Unofficial companion tracker · All timestamps in PHT (UTC+8)
+  </footer>
+
+  <script>
+    (() => {
+      // ---------- Safe Storage ----------
+      const STORAGE_KEY = 'shopee_ph_live_hub_v1';
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          return raw ? JSON.parse(raw) : null;
+        } catch (e) {
+          return null;
+        }
+      }
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            savedIds: Array.from(state.savedIds),
+            reminderIds: Array.from(state.reminderIds),
+            customPromos: state.customPromos,
+            soundEnabled: state.soundEnabled,
+            darkMode: state.darkMode,
+            feedUrl: state.feedUrl,
+            pollSeconds: state.pollSeconds,
+            postedIds: Array.from(state.postedIds),
+            fbPageName: state.fbPageName,
+            fbDefaultLink: state.fbDefaultLink,
+            fbDefaultTone: state.fbDefaultTone
+          }));
+        } catch (e) {}
+      }
+
+      // ---------- Grounded Seed Data (Verified Dec 29, 2026) ----------
+      const SEED_PROMOS = [
+        {
+          id: 'payday-dec-26-31',
+          title: 'Dec 26–31 Payday Sale 2026',
+          category: 'Payday / Events',
+          badge: 'LIVE',
+          discountText: 'Shipping up to ₱115 Off',
+          minSpend: '₱0 Min Spend',
+          code: 'CLAIM-IN-APP',
+          validUntil: '2026-12-31',
+          status: 'Active',
+          createdAt: '2026-12-26T00:00:00+08:00',
+          description: 'Year-end Payday Sale on Shopee PH. Includes free shipping voucher drops, electronics/beauty flash deals, and midnight checkout promos.',
+          url: 'https://shopee.ph/m/payday-sale'
+        },
+        {
+          id: 'daily-fs-araw-araw',
+          title: 'Free Shipping & Discounts Araw-Araw',
+          category: 'Free Shipping',
+          badge: 'DAILY',
+          discountText: 'Up to 100% / ₱115 Off',
+          minSpend: '₱0 Min Spend',
+          code: 'CLAIM-IN-APP',
+          validUntil: '2026-12-31',
+          status: 'Active',
+          createdAt: '2026-12-29T00:00:00+08:00',
+          description: 'Daily free shipping vouchers with ₱0 minimum spend. Note: high-demand drops may hit "Fully Redeemed" fast—check again at midnight.',
+          url: 'https://shopee.ph/m/daily-free-shipping'
+        },
+        {
+          id: 'one-one-2027',
+          title: '1.1 New Year Sale Kickoff',
+          category: 'Payday / Events',
+          badge: 'UPCOMING',
+          discountText: 'New Year Vouchers',
+          minSpend: 'Terms at midnight',
+          code: 'CHECK-AT-12AM',
+          validUntil: '2027-01-03',
+          status: 'Upcoming',
+          createdAt: '2026-12-25T10:00:00+08:00',
+          description: 'First double-date sale of 2027 on Friday, Jan 1 (wider New Year window Dec 31–Jan 3). Add items to cart early and compare final totals.',
+          url: 'https://shopee.ph/m/1-1'
+        },
+        {
+          id: 'shopee-vip-free-month',
+          title: 'Shopee VIP Free 1-Month Trial',
+          category: 'Coins & VIP',
+          badge: 'BONUS',
+          discountText: 'Free 1-Mo Subscription',
+          minSpend: 'Eligible users',
+          code: 'CLAIM-IN-APP',
+          validUntil: '2027-02-28',
+          status: 'Active',
+          createdAt: '2026-12-25T08:00:00+08:00',
+          description: 'Listed validity until Feb 28, 2027. Check eligibility, renewal terms, and Daily Shopee Shake (up to 80 coins during double-date sales).',
+          url: 'https://shopee.ph'
+        },
+        {
+          id: 'shopee-mall-hourly-1k',
+          title: 'Sigurado sa Shopee Mall Hourly Drop',
+          category: 'Shopee Mall',
+          badge: 'FLASH',
+          discountText: 'Up to ₱1,000 Off',
+          minSpend: 'Selected Mall brands',
+          code: 'CHECK-AT-12AM',
+          validUntil: '2027-01-02',
+          status: 'Upcoming',
+          createdAt: '2026-12-28T12:00:00+08:00',
+          description: 'Recurring major double-date sale perk: hourly ₱1,000 off vouchers for eligible Shopee Mall items with easy returns and warranties.',
+          url: 'https://shopee.ph/m/1-1'
+        },
+        {
+          id: 'load-dito-99',
+          title: 'DITO Level-Up 99 (30 Days) Load Deal',
+          category: 'Load & Bills',
+          badge: 'DEAL',
+          discountText: '₱89 (Save ₱10)',
+          minSpend: '₱89',
+          code: 'AUTO-APPLIED',
+          validUntil: '2026-12-31',
+          status: 'Active',
+          createdAt: '2026-12-28T09:00:00+08:00',
+          description: 'Discounted mobile load spotted on Shopee PH Payday Sale Hub. Pay with ShopeePay for eligible bills/load cashback promos.',
+          url: 'https://shopee.ph/m/payday-sale-1'
+        },
+        {
+          id: 'load-go59-powerall',
+          title: 'Go59 / POWER ALL 59 (5G Data)',
+          category: 'Load & Bills',
+          badge: 'DEAL',
+          discountText: '₱53 (Save ₱6)',
+          minSpend: '₱53',
+          code: 'AUTO-APPLIED',
+          validUntil: '2026-12-31',
+          status: 'Active',
+          createdAt: '2026-12-28T09:30:00+08:00',
+          description: 'Discounted promo load packs listed during Dec 26–31 Payday Sale. Also watch DATA 50, SAYA ALL 50, and EasySURF50 at ₱45.',
+          url: 'https://shopee.ph/m/payday-sale-1'
+        },
+        {
+          id: 'midnight-stack-tip',
+          title: 'Midnight Voucher Stacking Window',
+          category: 'Free Shipping',
+          badge: 'RECURRING',
+          discountText: '12:00 AM–2:00 AM PHT',
+          minSpend: 'Stack FS + Shop + Coins',
+          code: 'AUTO-STACK',
+          validUntil: '2027-12-31',
+          status: 'Active',
+          createdAt: '2026-12-27T00:00:00+08:00',
+          description: 'Collect Free Shipping and Cashback icons before checkout. Stack a platform voucher, shop voucher, and Shopee Coins in the first 2 hours.',
+          url: 'https://shopee.ph'
+        }
+      ];
+
+      // ---------- Infinite Auto-Rolling Shopee PH Sale Calendar ----------
+      function buildRollingCalendar() {
+        const now = new Date();
+        const pht = new Date(now.toLocaleString('en-US', { timeZone: 'Asia/Manila' }));
+        const todayMs = pht.getTime();
+        const events = [];
+        const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+        const fullMonths = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+        const weekdays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+
+        function addEvent(ev) {
+          const endMs = new Date(ev.endIso || ev.targetIso).getTime();
+          if (endMs >= todayMs - 3600000) {
+            events.push(ev);
+          }
+        }
+
+        // Fixed verified special events (2026-2027)
+        addEvent({
+          id: 'cal-payday-dec-2026',
+          title: 'Dec 26–31 Payday Sale 2026',
+          dateLabel: 'Dec 26 – Dec 31, 2026',
+          targetIso: '2026-12-26T00:00:00+08:00',
+          endIso: '2026-12-31T23:59:59+08:00',
+          status: todayMs >= new Date('2026-12-26T00:00:00+08:00').getTime() ? 'LIVE NOW' : 'UPCOMING',
+          perks: 'Free Shipping ₱0 Min Spend (up to ₱115 off), discounted mobile load & gadgets.',
+          url: 'https://shopee.ph/m/payday-sale'
+        });
+
+        addEvent({
+          id: 'cal-clearance-jan-2027',
+          title: 'Post-Holiday Clearance Sale',
+          dateLabel: 'Jan 4 – Jan 31, 2027',
+          targetIso: '2027-01-04T00:00:00+08:00',
+          endIso: '2027-01-31T23:59:59+08:00',
+          status: todayMs >= new Date('2027-01-04T00:00:00+08:00').getTime() ? 'LIVE NOW' : 'UPCOMING',
+          perks: 'Post-holiday markdowns on fashion, shoes, home items, and gadgets.',
+          url: 'https://shopee.ph'
+        });
+
+        addEvent({
+          id: 'cal-cny-2027',
+          title: 'Chinese New Year Sale 2027',
+          dateLabel: 'Sat, Feb 6, 2027',
+          targetIso: '2027-02-06T00:00:00+08:00',
+          endIso: '2027-02-06T23:59:59+08:00',
+          status: 'UPCOMING',
+          perks: 'Seasonal gift & home deals. Order cross-border items early due to holiday shipping.',
+          url: 'https://shopee.ph'
+        });
+
+        // Generate recurring Double-Date (1.1..12.12) & Payday (15th & 30th/end) sales for the next 6 months forever
+        const doubleDateNames = {
+          1: 'New Year Sale',
+          2: 'Double-Date Sale',
+          3: 'Mega Shopping Sale',
+          4: 'Summer Sale',
+          5: 'Mid-Year Warmup Sale',
+          6: 'Mid-Year Sale',
+          7: 'Mega Flash Sale',
+          8: 'Payday Mega Sale',
+          9: 'Super Shopping Day',
+          10: 'Brands Festival',
+          11: 'Biggest One-Day Sale',
+          12: 'Big Christmas Sale'
+        };
+
+        for (let offset = 0; offset < 6; offset++) {
+          const d = new Date(pht.getFullYear(), pht.getMonth() + offset, 1);
+          const yr = d.getFullYear();
+          const mIdx = d.getMonth();
+          const mNum = mIdx + 1;
+          const mStr = String(mNum).padStart(2, '0');
+
+          // Double-date sale (e.g., 1.1, 2.2, 3.3...)
+          const ddDate = new Date(`${yr}-${mStr}-${mStr}T00:00:00+08:00`);
+          const ddEnd = new Date(`${yr}-${mStr}-${mStr}T23:59:59+08:00`);
+          const wd = weekdays[ddDate.getDay()];
+          addEvent({
+            id: `cal-dd-${yr}-${mNum}`,
+            title: `${mNum}.${mNum} ${doubleDateNames[mNum]}`,
+            dateLabel: `${wd}, ${months[mIdx]} ${mNum}, ${yr}`,
+            targetIso: ddDate.toISOString(),
+            endIso: ddEnd.toISOString(),
+            status: (todayMs >= ddDate.getTime() && todayMs <= ddEnd.getTime()) ? 'LIVE NOW' : 'UPCOMING',
+            perks: `Major double-date event: midnight voucher drops (12 AM–2 AM PHT), Free Shipping promos, and Shopee Mall deals.`,
+            url: mNum === 1 ? 'https://shopee.ph/m/1-1' : 'https://shopee.ph'
+          });
+
+          // 15th Payday Sale
+          const p15Start = new Date(`${yr}-${mStr}-15T00:00:00+08:00`);
+          const p15End = new Date(`${yr}-${mStr}-15T23:59:59+08:00`);
+          addEvent({
+            id: `cal-payday-${yr}-${mNum}-15`,
+            title: `${fullMonths[mIdx]} 15 Payday Sale`,
+            dateLabel: `${weekdays[p15Start.getDay()]}, ${months[mIdx]} 15, ${yr}`,
+            targetIso: p15Start.toISOString(),
+            endIso: p15End.toISOString(),
+            status: (todayMs >= p15Start.getTime() && todayMs <= p15End.getTime()) ? 'LIVE NOW' : 'UPCOMING',
+            perks: 'Mid-month payday free shipping vouchers, ShopeePay load/bills cashback, and midnight drops.',
+            url: 'https://shopee.ph/m/payday-sale'
+          });
+
+          // 30th / End-of-month Payday Sale (28th in Feb, 30th otherwise)
+          const paydayDay = mNum === 2 ? 28 : 30;
+          const p30Start = new Date(`${yr}-${mStr}-${String(paydayDay).padStart(2, '0')}T00:00:00+08:00`);
+          const p30End = new Date(`${yr}-${mStr}-${String(paydayDay).padStart(2, '0')}T23:59:59+08:00`);
+          if (!(yr === 2026 && mNum === 12)) {
+            addEvent({
+              id: `cal-payday-${yr}-${mNum}-${paydayDay}`,
+              title: `${fullMonths[mIdx]} ${paydayDay} Payday Sale`,
+              dateLabel: `${weekdays[p30Start.getDay()]}, ${months[mIdx]} ${paydayDay}, ${yr}`,
+              targetIso: p30Start.toISOString(),
+              endIso: p30End.toISOString(),
+              status: (todayMs >= p30Start.getTime() && todayMs <= p30End.getTime()) ? 'LIVE NOW' : 'UPCOMING',
+              perks: 'End-of-month payday promos and warm-up vouchers before next month\'s double-date sale.',
+              url: 'https://shopee.ph/m/payday-sale'
+            });
+          }
+        }
+
+        // Deduplicate & sort chronologically
+        const seen = new Set();
+        return events
+          .filter(ev => {
+            if (seen.has(ev.id)) return false;
+            seen.add(ev.id);
+            return true;
+          })
+          .sort((a, b) => new Date(a.targetIso).getTime() - new Date(b.targetIso).getTime())
+          .slice(0, 10);
+      }
+
+      const SALE_CALENDAR = buildRollingCalendar();
+
+      const SIMULATED_DROPS = [
+        {
+          title: '⚡ Flash Free Shipping Refresh (Simulated)',
+          category: 'Free Shipping',
+          badge: 'NEW DROP',
+          discountText: '₱0 Min Spend Cap',
+          minSpend: '₱0 Min Spend',
+          code: 'CLAIM-IN-APP',
+          validUntil: '2026-12-30',
+          description: 'Sample live drop alert: demonstrates how incoming Free Shipping quota refreshes will appear when connected to a live JSON feed.',
+          url: 'https://shopee.ph/m/daily-free-shipping'
+        },
+        {
+          title: '🪙 Shopee Shake Reminder: 80 Coins (Simulated)',
+          category: 'Coins & VIP',
+          badge: 'NEW DROP',
+          discountText: 'Up to 80 Coins',
+          minSpend: 'Shopee VIP',
+          code: 'OPEN-APP',
+          validUntil: '2027-01-01',
+          description: 'Sample live bonus alert: Daily Shopee Shake session reminder for VIP members during double-date sales.',
+          url: 'https://shopee.ph'
+        },
+        {
+          title: '🏬 Hourly Mall Voucher Alert (Simulated)',
+          category: 'Shopee Mall',
+          badge: 'NEW DROP',
+          discountText: '₱1,000 Off Selected',
+          minSpend: 'Check app terms',
+          code: 'CHECK-AT-12AM',
+          validUntil: '2027-01-01',
+          description: 'Sample hourly Mall drop alert. Replace this preview stream in "Live Feed Setup" with your own HTTPS JSON endpoint.',
+          url: 'https://shopee.ph/m/1-1'
+        }
+      ];
+
+      const CATEGORIES = ['All', 'Free Shipping', 'Coins & VIP', 'Shopee Mall', 'Load & Bills', 'Payday / Events'];
+
+      // ---------- State ----------
+      const persisted = loadState() || {};
+      const state = {
+        promos: [...SEED_PROMOS, ...(persisted.customPromos || [])],
+        customPromos: persisted.customPromos || [],
+        savedIds: new Set(persisted.savedIds || ['payday-dec-26-31', 'one-one-2027']),
+        reminderIds: new Set(persisted.reminderIds || ['cal-1-1']),
+        activeCategory: 'All',
+        searchQuery: '',
+        sortBy: 'featured',
+        activeTab: 'feed',
+        soundEnabled: persisted.soundEnabled ?? true,
+        darkMode: persisted.darkMode ?? false,
+        monitorRunning: true,
+        feedUrl: persisted.feedUrl || '',
+        pollSeconds: persisted.pollSeconds || 30,
+        pollTimer: null,
+        simIndex: 0,
+        postedIds: new Set(persisted.postedIds || []),
+        fbPageName: persisted.fbPageName || '',
+        fbDefaultLink: persisted.fbDefaultLink || '',
+        fbDefaultTone: persisted.fbDefaultTone || 'trustworthy',
+        fbFilter: 'all',
+        activeFbItem: null,
+        activeFbTone: persisted.fbDefaultTone || 'trustworthy',
+        alerts: [
+          {
+            id: 'init-1',
+            time: new Date().toLocaleTimeString('en-PH', { timeZone: 'Asia/Manila', hour: '2-digit', minute: '2-digit', second: '2-digit' }),
+            title: 'Hub initialized with Shopee PH Dec 2026–Feb 2027 promos',
+            detail: 'Active event: Dec 26–31 Payday Sale · Next major event: 1.1 New Year Sale.',
+            type: 'info'
+          }
+        ]
+      };
+
+      // ---------- Audio Chime ----------
+      let audioCtx = null;
+      function playChime() {
+        if (!state.soundEnabled) return;
+        try {
+          if (!audioCtx) {
+            const AudioContext = window.AudioContext || window.webkitAudioContext;
+            if (!AudioContext) return;
+            audioCtx = new AudioContext();
+          }
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(880, now);
+          osc.frequency.exponentialRampToValueAtTime(1174.66, now + 0.12);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.35);
+        } catch (e) {}
+      }
+
+      // ---------- Clipboard Helper ----------
+      function copyText(text, successMsg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => {
+            showToast('Copied!', successMsg || text, 'success');
+          }).catch(() => fallbackCopy(text, successMsg));
+        } else {
+          fallbackCopy(text, successMsg);
+        }
+      }
+      function fallbackCopy(text, successMsg) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          showToast('Copied!', successMsg || text, 'success');
+        } catch (e) {
+          showToast('Copy unavailable', 'Please copy manually: ' + text, 'warning');
+        }
+      }
+
+      // ---------- Toasts & Notifications ----------
+      function showToast(title, message, type = 'drop') {
+        const container = document.getElementById('toastContainer');
+        const colors = {
+          drop: 'border-l-4 border-l-shopee bg-white dark:bg-slate-900',
+          success: 'border-l-4 border-l-emerald-500 bg-white dark:bg-slate-900',
+          warning: 'border-l-4 border-l-amber-500 bg-white dark:bg-slate-900',
+          info: 'border-l-4 border-l-blue-500 bg-white dark:bg-slate-900'
+        };
+        const el = document.createElement('div');
+        el.className = `pointer-events-auto toast-enter rounded-xl p-3.5 shadow-xl border border-slate-200 dark:border-slate-700 ${colors[type] || colors.drop}`;
+        el.innerHTML = `
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <div class="text-xs font-bold text-slate-900 dark:text-white">${escapeHtml(title)}</div>
+              <div class="text-[11px] text-slate-600 dark:text-slate-300 mt-0.5 leading-snug">${escapeHtml(message)}</div>
+            </div>
+            <button class="toast-close text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 shrink-0 text-xs font-bold px-1">&times;</button>
+          </div>
+        `;
+        el.querySelector('.toast-close').addEventListener('click', () => el.remove());
+        container.prepend(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transform = 'translateY(-8px)';
+          el.style.transition = 'all 0.25s ease';
+          setTimeout(() => el.remove(), 250);
+        }, 4500);
+      }
+
+      function logAlert(title, detail, type = 'drop') {
+        const nowStr = new Date().toLocaleTimeString('en-PH', { timeZone: 'Asia/Manila', hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        state.alerts.unshift({ id: 'al-' + Date.now() + Math.random(), time: nowStr, title, detail, type });
+        if (state.alerts.length > 40) state.alerts.pop();
+        renderAlerts();
+        updateKPIs();
+        if (type === 'drop') {
+          playChime();
+          try {
+            if ('Notification' in window && Notification.permission === 'granted') {
+              new Notification(title, { body: detail });
+            }
+          } catch (e) {}
+        }
+      }
+
+      function escapeHtml(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function safeUrl(url) {
+        if (!url) return 'https://shopee.ph';
+        try {
+          const u = new URL(url);
+          if (u.protocol === 'https:' || u.protocol === 'http:') return u.href;
+        } catch (e) {}
+        return 'https://shopee.ph';
+      }
+
+      // ---------- Badge Styling ----------
+      function badgeClasses(badge) {
+        const b = String(badge || '').toUpperCase();
+        if (b === 'LIVE' || b === 'LIVE NOW') return 'bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-300';
+        if (b === 'NEW DROP' || b === 'FLASH') return 'bg-orange-100 text-shopee dark:bg-orange-900/40 dark:text-orange-300';
+        if (b === 'BONUS' || b === 'DEAL') return 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300';
+        if (b === 'UPCOMING') return 'bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300';
+        return 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300';
+      }
+
+      // ---------- Rendering ----------
+      function renderCategoryChips() {
+        const wrap = document.getElementById('categoryChips');
+        wrap.innerHTML = CATEGORIES.map(cat => {
+          const active = state.activeCategory === cat;
+          return `<button data-cat="${escapeHtml(cat)}" class="cat-chip px-3 py-1.5 rounded-full text-xs font-semibold transition border ${
+            active
+              ? 'bg-shopee text-white border-shopee shadow-sm'
+              : 'bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-shopee/50'
+          }">${escapeHtml(cat)}</button>`;
+        }).join('');
+        wrap.querySelectorAll('.cat-chip').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.activeCategory = btn.dataset.cat;
+            renderCategoryChips();
+            renderPromoGrid();
+          });
+        });
+      }
+
+      function getFilteredPromos() {
+        const q = state.searchQuery.trim().toLowerCase();
+        let list = state.promos.filter(p => {
+          const matchCat = state.activeCategory === 'All' || p.category === state.activeCategory;
+          const matchQ = !q || [p.title, p.category, p.discountText, p.description, p.code, p.badge].some(f => String(f || '').toLowerCase().includes(q));
+          return matchCat && matchQ;
+        });
+
+        if (state.sortBy === 'newest') {
+          list.sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
+        } else if (state.sortBy === 'category') {
+          list.sort((a, b) => String(a.category).localeCompare(String(b.category)));
+        } else {
+          const weight = b => {
+            const u = String(b || '').toUpperCase();
+            if (u === 'NEW DROP') return 0;
+            if (u === 'LIVE') return 1;
+            if (u === 'DAILY') return 2;
+            if (u === 'UPCOMING') return 3;
+            if (u === 'FLASH') return 4;
+            return 5;
+          };
+          list.sort((a, b) => weight(a.badge) - weight(b.badge));
+        }
+        return list;
+      }
+
+      function renderPromoGrid() {
+        const grid = document.getElementById('promoGrid');
+        const list = getFilteredPromos();
+        document.getElementById('kpiActiveCount').textContent = String(list.length);
+
+        if (list.length === 0) {
+          grid.innerHTML = `
+            <div class="col-span-full bg-white dark:bg-slate-900 rounded-xl p-10 text-center border border-dashed border-slate-300 dark:border-slate-700">
+              <p class="text-sm font-semibold text-slate-600 dark:text-slate-300">No promos match your filter.</p>
+              <button id="resetFiltersBtn" class="mt-3 px-3.5 py-1.5 rounded-lg bg-shopee text-white text-xs font-semibold">Reset Filters</button>
+            </div>
+          `;
+          document.getElementById('resetFiltersBtn').addEventListener('click', () => {
+            state.activeCategory = 'All';
+            state.searchQuery = '';
+            document.getElementById('searchInput').value = '';
+            renderCategoryChips();
+            renderPromoGrid();
+          });
+          return;
+        }
+
+        grid.innerHTML = list.map(p => {
+          const isSaved = state.savedIds.has(p.id);
+          const url = safeUrl(p.url);
+          const codeLabel = p.code || 'CLAIM-IN-APP';
+          return `
+            <article class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition flex flex-col overflow-hidden">
+              <div class="p-4 flex-1 space-y-3">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wide ${badgeClasses(p.badge)}">${escapeHtml(p.badge || 'PROMO')}</span>
+                    <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400">${escapeHtml(p.category)}</span>
+                  </div>
+                  <button data-save-id="${escapeHtml(p.id)}" title="${isSaved ? 'Remove bookmark' : 'Save promo'}" class="save-btn p-1.5 rounded-lg transition ${isSaved ? 'bg-shopee-light text-shopee dark:bg-shopee/20' : 'text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'}">
+                    <i data-lucide="${isSaved ? 'bookmark-check' : 'bookmark'}" class="w-4 h-4"></i>
+                  </button>
+                </div>
+
+                <div>
+                  <h4 class="font-bold text-base leading-snug">${escapeHtml(p.title)}</h4>
+                  <div class="mt-2 flex flex-wrap items-baseline gap-x-2 gap-y-1">
+                    <span class="text-lg font-extrabold text-shopee">${escapeHtml(p.discountText)}</span>
+                    <span class="text-xs text-slate-500 dark:text-slate-400">${escapeHtml(p.minSpend || '')}</span>
+                  </div>
+                </div>
+
+                <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">${escapeHtml(p.description || '')}</p>
+              </div>
+
+              <div class="px-4 py-3 bg-slate-50 dark:bg-slate-800/50 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
+                <span class="text-[11px] text-slate-500 dark:text-slate-400">Valid till: <strong class="text-slate-700 dark:text-slate-200">${escapeHtml(p.validUntil || 'TBD')}</strong></span>
+                <div class="flex items-center gap-1.5 flex-wrap justify-end">
+                  <button data-fb-promo="${escapeHtml(p.id)}" title="Generate ready-to-post Facebook caption" class="fb-promo-btn inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg ${state.postedIds.has(p.id) ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800' : 'bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800 hover:bg-blue-600 hover:text-white'} text-[11px] font-semibold transition">
+                    <i data-lucide="${state.postedIds.has(p.id) ? 'check-circle' : 'share-2'}" class="w-3 h-3"></i>
+                    ${state.postedIds.has(p.id) ? 'Posted' : 'FB Post'}
+                  </button>
+                  <button data-copy="${escapeHtml(codeLabel)}" class="copy-code-btn inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-shopee text-[11px] font-semibold transition">
+                    <i data-lucide="copy" class="w-3 h-3"></i>
+                    ${escapeHtml(codeLabel.length > 10 ? codeLabel.slice(0, 9) + '…' : codeLabel)}
+                  </button>
+                  <a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-shopee hover:bg-shopee-dark text-white text-[11px] font-semibold transition">
+                    Open
+                    <i data-lucide="external-link" class="w-3 h-3"></i>
+                  </a>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        grid.querySelectorAll('.save-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.saveId;
+            if (state.savedIds.has(id)) {
+              state.savedIds.delete(id);
+              showToast('Removed', 'Promo removed from Saved list.', 'info');
+            } else {
+              state.savedIds.add(id);
+              showToast('Saved!', 'Added to your Saved & Stacker tab.', 'success');
+            }
+            saveState();
+            renderPromoGrid();
+            renderSavedList();
+            updateKPIs();
+          });
+        });
+
+        grid.querySelectorAll('.fb-promo-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const p = state.promos.find(x => x.id === btn.dataset.fbPromo);
+            if (p) openFbModal({ ...p, kind: 'promo' });
+          });
+        });
+
+        grid.querySelectorAll('.copy-code-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const code = btn.dataset.copy;
+            copyText(code, code === 'CLAIM-IN-APP' || code === 'CHECK-AT-12AM'
+              ? 'Reminder note copied — open Shopee PH app to claim.'
+              : `Code "${code}" copied to clipboard.`);
+          });
+        });
+
+        if (window.lucide) lucide.createIcons();
+      }
+
+      function renderCalendar() {
+        const list = document.getElementById('calendarList');
+        const now = Date.now();
+        list.innerHTML = SALE_CALENDAR.map(ev => {
+          const target = new Date(ev.targetIso).getTime();
+          const diffMs = target - now;
+          const daysLeft = Math.max(0, Math.ceil(diffMs / 86400000));
+          const isReminded = state.reminderIds.has(ev.id);
+          const isLive = ev.status === 'LIVE NOW';
+          return `
+            <div class="p-4 rounded-xl border ${isLive ? 'border-shopee/40 bg-shopee-light/40 dark:bg-shopee/10' : 'border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/40'} flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="space-y-1 min-w-0">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase ${badgeClasses(ev.status)}">${escapeHtml(ev.status)}</span>
+                  <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">${escapeHtml(ev.dateLabel)}</span>
+                  ${!isLive ? `<span class="text-[11px] font-bold text-shopee">${daysLeft === 0 ? 'Starting soon!' : `in ${daysLeft}d`}</span>` : ''}
+                </div>
+                <h4 class="font-bold text-sm sm:text-base">${escapeHtml(ev.title)}</h4>
+                <p class="text-xs text-slate-600 dark:text-slate-300">${escapeHtml(ev.perks)}</p>
+              </div>
+              <div class="flex items-center gap-2 shrink-0 flex-wrap">
+                <button data-fb-event="${escapeHtml(ev.id)}" class="fb-event-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border transition ${
+                  state.postedIds.has(ev.id)
+                    ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300'
+                    : 'bg-blue-50 dark:bg-blue-950/40 border-blue-200 dark:border-blue-800 text-blue-700 dark:text-blue-300 hover:bg-blue-600 hover:text-white'
+                }">
+                  <i data-lucide="${state.postedIds.has(ev.id) ? 'check-circle' : 'share-2'}" class="w-3.5 h-3.5"></i>
+                  ${state.postedIds.has(ev.id) ? 'Posted' : 'FB Post'}
+                </button>
+                <button data-remind-id="${escapeHtml(ev.id)}" class="remind-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border transition ${
+                  isReminded
+                    ? 'bg-amber-100 dark:bg-amber-900/40 border-amber-300 dark:border-amber-700 text-amber-800 dark:text-amber-300'
+                    : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-amber-400'
+                }">
+                  <i data-lucide="${isReminded ? 'bell-ring' : 'bell'}" class="w-3.5 h-3.5"></i>
+                  ${isReminded ? 'Reminded' : 'Notify Me'}
+                </button>
+                <a href="${escapeHtml(safeUrl(ev.url))}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-shopee hover:bg-shopee-dark text-white text-xs font-semibold transition">
+                  View
+                  <i data-lucide="external-link" class="w-3 h-3"></i>
+                </a>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        list.querySelectorAll('.fb-event-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const ev = SALE_CALENDAR.find(x => x.id === btn.dataset.fbEvent);
+            if (ev) openFbModal({
+              id: ev.id,
+              kind: 'event',
+              title: ev.title,
+              category: 'Sale Event',
+              badge: ev.status,
+              discountText: ev.dateLabel,
+              minSpend: 'Check event page terms',
+              code: 'OPEN-APP',
+              validUntil: ev.dateLabel,
+              description: ev.perks,
+              url: ev.url
+            });
+          });
+        });
+
+        list.querySelectorAll('.remind-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.remindId;
+            const ev = SALE_CALENDAR.find(x => x.id === id);
+            if (state.reminderIds.has(id)) {
+              state.reminderIds.delete(id);
+              showToast('Reminder off', ev ? ev.title : 'Event reminder disabled', 'info');
+            } else {
+              state.reminderIds.add(id);
+              showToast('Reminder set!', `You'll be alerted for ${ev ? ev.title : 'this event'}.`, 'success');
+              logAlert('Reminder Enabled', ev ? `${ev.title} (${ev.dateLabel})` : 'Event reminder saved', 'info');
+            }
+            saveState();
+            renderCalendar();
+            updateKPIs();
+          });
+        });
+
+        if (window.lucide) lucide.createIcons();
+      }
+
+      function renderSavedList() {
+        const list = document.getElementById('savedList');
+        const items = state.promos.filter(p => state.savedIds.has(p.id));
+        if (items.length === 0) {
+          list.innerHTML = `<div class="p-8 text-center rounded-xl border border-dashed border-slate-300 dark:border-slate-700 text-xs text-slate-500 dark:text-slate-400">No saved promos yet. Click the bookmark icon on any card in the Live Feed.</div>`;
+          return;
+        }
+        list.innerHTML = items.map(p => `
+          <div class="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <span class="px-1.5 py-0.5 rounded text-[10px] font-bold uppercase ${badgeClasses(p.badge)}">${escapeHtml(p.badge || 'PROMO')}</span>
+                <span class="text-xs font-bold text-shopee">${escapeHtml(p.discountText)}</span>
+              </div>
+              <div class="font-semibold text-sm truncate mt-0.5">${escapeHtml(p.title)}</div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400">Valid till ${escapeHtml(p.validUntil || 'TBD')}</div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button data-fb-saved="${escapeHtml(p.id)}" class="fb-saved-btn px-2.5 py-1.5 rounded-lg bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800 hover:bg-blue-600 hover:text-white text-xs font-semibold transition">FB Post</button>
+              <a href="${escapeHtml(safeUrl(p.url))}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-lg bg-shopee text-white text-xs font-semibold hover:bg-shopee-dark transition">Open</a>
+              <button data-unsave="${escapeHtml(p.id)}" class="unsave-btn p-1.5 rounded-lg text-slate-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-950/30 transition" title="Remove">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+        `).join('');
+
+        list.querySelectorAll('.fb-saved-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const p = state.promos.find(x => x.id === btn.dataset.fbSaved);
+            if (p) openFbModal({ ...p, kind: 'promo' });
+          });
+        });
+
+        list.querySelectorAll('.unsave-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.savedIds.delete(btn.dataset.unsave);
+            saveState();
+            renderSavedList();
+            renderPromoGrid();
+            updateKPIs();
+          });
+        });
+
+        if (window.lucide) lucide.createIcons();
+      }
+
+      function renderAlerts() {
+        const list = document.getElementById('alertLogList');
+        const tabCount = document.getElementById('tabAlertCount');
+        const badge = document.getElementById('alertCountBadge');
+        tabCount.textContent = String(state.alerts.length);
+        badge.textContent = String(state.alerts.length);
+        badge.classList.toggle('hidden', state.alerts.length === 0);
+
+        if (state.alerts.length === 0) {
+          list.innerHTML = `<div class="p-8 text-center rounded-xl border border-dashed border-slate-300 dark:border-slate-700 text-xs text-slate-500">Alert log is empty. Click "Simulate New Drop" to test.</div>`;
+          return;
+        }
+        list.innerHTML = state.alerts.map(a => `
+          <div class="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-start justify-between gap-3">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full ${a.type === 'drop' ? 'bg-shopee pulse-orange' : a.type === 'success' ? 'bg-emerald-500' : 'bg-blue-500'}"></span>
+                <span class="text-xs font-bold">${escapeHtml(a.title)}</span>
+              </div>
+              <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-0.5 pl-4">${escapeHtml(a.detail)}</p>
+            </div>
+            <span class="text-[11px] text-slate-400 tabular-nums shrink-0">${escapeHtml(a.time)}</span>
+          </div>
+        `).join('');
+      }
+
+      // ---------- Facebook Ready-to-Post Studio ----------
+      function getAllFbItems() {
+        const promoItems = state.promos.map(p => ({ ...p, kind: 'promo' }));
+        const eventItems = SALE_CALENDAR.map(ev => ({
+          id: ev.id,
+          kind: 'event',
+          title: ev.title,
+          category: 'Sale Event',
+          badge: ev.status,
+          discountText: ev.dateLabel,
+          minSpend: 'Check event page terms',
+          code: 'OPEN-APP',
+          validUntil: ev.dateLabel,
+          description: ev.perks,
+          url: ev.url
+        }));
+        return [...promoItems, ...eventItems];
+      }
+
+      function generateFbCaption(item, tone, opts) {
+        const pageName = (state.fbPageName || '').trim();
+        const signOff = pageName ? `\n\n— ${pageName}` : '';
+        const link = (state.fbDefaultLink || '').trim() || safeUrl(item.url);
+        const includeDisclaimer = opts.disclaimer;
+        const includeCta = opts.cta;
+        const includeHashtags = opts.hashtags;
+        const includeLink = opts.link;
+
+        const disclaimer = includeDisclaimer
+          ? (tone === 'taglish'
+              ? '\n\n📌 Paalala: Laging i-check ang voucher terms, minimum spend, at stock sa checkout bago mag-place order. Pwede maubos o magbago nang walang abiso.'
+              : '\n\n📌 Friendly Reminder: Always double-check voucher terms, minimum spend, and availability at checkout before placing an order. Offers can change or sell out quickly.')
+          : '';
+
+        const cta = includeCta
+          ? (tone === 'taglish'
+              ? '\n\n💬 Save or Share mo na \'to para hindi makalimutan! Comment "LINK" or "CHECK" kung gusto mo pa ng live promo updates.'
+              : '\n\n💬 Save or share this post so you don\'t miss the drop! Follow our page for honest, real-time promo updates.')
+          : '';
+
+        const linkLine = includeLink ? `\n\n🔗 Check it here: ${link}` : '';
+        const tags = includeHashtags
+          ? '\n\n#ShopeePH #ShopeeFinds #ShopeeVouchers #TipidPH #OnlineShoppingPH #PromoAlertPH'
+          : '';
+
+        if (item.kind === 'roundup') {
+          const livePromos = state.promos.slice(0, 5);
+          const nextEvents = SALE_CALENDAR.slice(0, 3);
+          const promoBullets = livePromos.map(p => `• ${p.title} — ${p.discountText}${p.minSpend ? ` (${p.minSpend})` : ''}`).join('\n');
+          const eventBullets = nextEvents.map(e => `• ${e.title}: ${e.dateLabel}`).join('\n');
+          if (tone === 'taglish') {
+            return `🔥 SHOPEE PH PROMO & VOUCHER ROUND-UP! 🧡\n\nMga ka-tipid! Narito ang mga latest active promos at paparating na sale events na dapat bantayan:\n\n✅ LIVE / ACTIVE PROMOS:\n${promoBullets}\n\n📅 UPCOMING EVENTS:\n${eventBullets}${cta}${disclaimer}${linkLine}${signOff}${tags}`;
+          }
+          if (tone === 'short') {
+            return `📢 Today's Shopee PH Promo Snapshot:\n\n${promoBullets}\n\nNext big event: ${nextEvents[1] ? nextEvents[1].title + ' (' + nextEvents[1].dateLabel + ')' : nextEvents[0].title}${linkLine}${disclaimer}${signOff}${tags}`;
+          }
+          return `🧡 Shopee PH Promo, Voucher & Sale Round-Up\n\nHere's a quick, honest checklist of today's active Shopee PH deals and upcoming sale dates so you can plan your cart smartly:\n\n🔥 Active Promos & Deals:\n${promoBullets}\n\n📅 Upcoming Sale Dates:\n${eventBullets}${cta}${disclaimer}${linkLine}${signOff}${tags}`;
+        }
+
+        const isEvent = item.kind === 'event';
+        const codeHint = item.code && item.code !== 'CLAIM-IN-APP' && item.code !== 'CHECK-AT-12AM' && item.code !== 'OPEN-APP' && item.code !== 'AUTO-APPLIED' && item.code !== 'AUTO-STACK'
+          ? `\n🎟️ Code: ${item.code}`
+          : '\n🎟️ How to claim: Claim directly in the Shopee PH app before checkout';
+
+        if (tone === 'taglish') {
+          return `${isEvent ? '📅 MARK YOUR CALENDAR!' : '🔥 SHOPEE PH PROMO ALERT!'} 🧡\n\n${item.title}\n✨ ${item.discountText}${item.minSpend ? ` (${item.minSpend})` : ''}\n${item.description || ''}${codeHint}\n⏰ Valid: ${item.validUntil || 'Check app'}${cta}${disclaimer}${linkLine}${signOff}${tags}`;
+        }
+        if (tone === 'short') {
+          return `⚡ ${item.badge || 'ALERT'}: ${item.title}\n${item.discountText}${item.minSpend ? ` · ${item.minSpend}` : ''}\nValid: ${item.validUntil || 'TBD'}${includeLink ? `\n🔗 ${link}` : ''}${includeDisclaimer ? '\n*Verify terms at checkout.' : ''}${includeHashtags ? '\n#ShopeePH #PromoAlertPH' : ''}${signOff}`;
+        }
+        if (tone === 'detailed') {
+          return `📌 ${isEvent ? 'Upcoming Shopee PH Event Guide' : 'Verified Shopee PH Promo Breakdown'}\n\n🛍️ Promo: ${item.title}\n💸 Benefit: ${item.discountText}\n📋 Requirement: ${item.minSpend || 'Check app terms'}\n🗂️ Category: ${item.category}\n⏰ Validity: ${item.validUntil || 'Check app'}${codeHint}\n\n💡 Details:\n${item.description || 'Check the official promo page for full mechanics and eligible shops.'}\n\n🧠 Smart Checkout Tip:\nAdd your needs to cart ahead of time and compare final totals after shipping + stacked vouchers.${cta}${disclaimer}${linkLine}${signOff}${tags}`;
+        }
+        return `🧡 ${isEvent ? 'Heads-up, Shoppers!' : 'Worth Checking Out:'} ${item.title}\n\n✨ Offer: ${item.discountText}${item.minSpend ? ` (${item.minSpend})` : ''}\n${item.description || ''}${codeHint}\n⏰ Valid until: ${item.validUntil || 'Check app for latest timing'}${cta}${disclaimer}${linkLine}${signOff}${tags}`;
+      }
+
+      function getFbOpts() {
+        return {
+          disclaimer: document.getElementById('fbOptDisclaimer').checked,
+          cta: document.getElementById('fbOptCta').checked,
+          hashtags: document.getElementById('fbOptHashtags').checked,
+          link: document.getElementById('fbOptLink').checked
+        };
+      }
+
+      function refreshFbModalContent() {
+        if (!state.activeFbItem) return;
+        const caption = generateFbCaption(state.activeFbItem, state.activeFbTone, getFbOpts());
+        const ta = document.getElementById('fbCaptionTextarea');
+        ta.value = caption;
+        document.getElementById('fbCharCount').textContent = caption.length + ' chars';
+
+        document.querySelectorAll('.fb-tone-btn').forEach(btn => {
+          const active = btn.dataset.tone === state.activeFbTone;
+          btn.className = `fb-tone-btn px-3 py-1.5 rounded-lg text-xs font-semibold border transition ${
+            active
+              ? 'bg-blue-600 text-white border-blue-600 shadow-sm'
+              : 'bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-blue-400'
+          }`;
+        });
+
+        const markBtn = document.getElementById('fbMarkPostedBtn');
+        const markLabel = document.getElementById('fbMarkPostedLabel');
+        if (state.activeFbItem.kind === 'roundup') {
+          markBtn.classList.add('hidden');
+        } else {
+          markBtn.classList.remove('hidden');
+          const isPosted = state.postedIds.has(state.activeFbItem.id);
+          markLabel.textContent = isPosted ? 'Posted on FB (Undo)' : 'Mark as Posted';
+        }
+      }
+
+      function openFbModal(item) {
+        state.activeFbItem = item;
+        state.activeFbTone = state.fbDefaultTone || 'trustworthy';
+        document.getElementById('fbModalTitle').textContent = item.kind === 'roundup' ? 'Daily Round-Up Facebook Post' : `FB Post: ${item.title}`;
+        document.getElementById('fbModalSubtitle').textContent = item.kind === 'roundup'
+          ? 'Combines active promos and upcoming events into one trust-building page post.'
+          : `${item.category} · ${item.discountText}`;
+        refreshFbModalContent();
+        document.getElementById('fbPostModal').classList.remove('hidden');
+        if (window.lucide) lucide.createIcons();
+      }
+
+      function renderFbQueue() {
+        const list = document.getElementById('fbQueueList');
+        const all = getAllFbItems();
+        const pendingCount = all.filter(i => !state.postedIds.has(i.id)).length;
+        const tabBadge = document.getElementById('tabFbPendingCount');
+        if (tabBadge) tabBadge.textContent = String(pendingCount);
+
+        let filtered = all;
+        if (state.fbFilter === 'pending') filtered = all.filter(i => !state.postedIds.has(i.id));
+        if (state.fbFilter === 'posted') filtered = all.filter(i => state.postedIds.has(i.id));
+
+        document.getElementById('fbQueueSummary').textContent = `${filtered.length} shown · ${pendingCount} not posted yet`;
+
+        if (filtered.length === 0) {
+          list.innerHTML = `<div class="col-span-full p-8 text-center rounded-xl border border-dashed border-slate-300 dark:border-slate-700 text-xs text-slate-500">No items match this status filter.</div>`;
+          return;
+        }
+
+        list.innerHTML = filtered.map(item => {
+          const posted = state.postedIds.has(item.id);
+          return `
+            <div class="p-4 rounded-xl border ${posted ? 'border-emerald-200 dark:border-emerald-900/50 bg-emerald-50/40 dark:bg-emerald-950/10' : 'border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/40'} flex flex-col justify-between gap-3">
+              <div class="space-y-1">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="px-1.5 py-0.5 rounded text-[10px] font-bold uppercase ${badgeClasses(item.badge)}">${escapeHtml(item.badge || 'PROMO')}</span>
+                    <span class="text-[11px] text-slate-500 dark:text-slate-400">${escapeHtml(item.category)}</span>
+                  </div>
+                  ${posted ? '<span class="text-[10px] font-bold uppercase text-emerald-600 dark:text-emerald-400 flex items-center gap-1"><i data-lucide="check-circle" class="w-3 h-3"></i> Posted</span>' : ''}
+                </div>
+                <h4 class="font-bold text-sm leading-snug">${escapeHtml(item.title)}</h4>
+                <p class="text-xs font-semibold text-shopee">${escapeHtml(item.discountText)}</p>
+              </div>
+              <div class="flex items-center justify-end gap-1.5 pt-1">
+                <button data-q-copy="${escapeHtml(item.id)}" class="fb-q-copy px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-blue-400 text-[11px] font-semibold transition">Quick Copy</button>
+                <button data-q-open="${escapeHtml(item.id)}" class="fb-q-open px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-semibold transition">Customize &amp; Post</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        list.querySelectorAll('.fb-q-open').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const it = getAllFbItems().find(x => x.id === btn.dataset.qOpen);
+            if (it) openFbModal(it);
+          });
+        });
+
+        list.querySelectorAll('.fb-q-copy').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const it = getAllFbItems().find(x => x.id === btn.dataset.qCopy);
+            if (!it) return;
+            const text = generateFbCaption(it, state.fbDefaultTone || 'trustworthy', { disclaimer: true, cta: true, hashtags: true, link: true });
+            copyText(text, `Ready-to-post caption for "${it.title}" copied!`);
+          });
+        });
+
+        if (window.lucide) lucide.createIcons();
+      }
+
+      function updateKPIs() {
+        document.getElementById('kpiSavedCount').textContent = String(state.savedIds.size);
+        document.getElementById('kpiReminderCount').textContent = String(state.reminderIds.size);
+      }
+
+      // ---------- Voucher Stacker Calc ----------
+      function updateCalculator() {
+        const sub = Math.max(0, parseFloat(document.getElementById('calcSubtotal').value) || 0);
+        const ship = Math.max(0, parseFloat(document.getElementById('calcShipping').value) || 0);
+        const shipOffRaw = Math.max(0, parseFloat(document.getElementById('calcShipOff').value) || 0);
+        const shipOff = Math.min(ship, shipOffRaw);
+        const platOff = Math.max(0, parseFloat(document.getElementById('calcPlatformOff').value) || 0);
+        const shopOff = Math.max(0, parseFloat(document.getElementById('calcShopOff').value) || 0);
+        const coins = Math.max(0, parseFloat(document.getElementById('calcCoins').value) || 0);
+
+        const origTotal = sub + ship;
+        const maxItemDiscount = sub;
+        const itemDiscount = Math.min(maxItemDiscount, platOff + shopOff + coins);
+        const totalSavings = shipOff + itemDiscount;
+        const finalTotal = Math.max(0, origTotal - totalSavings);
+        const pct = origTotal > 0 ? (totalSavings / origTotal) * 100 : 0;
+
+        document.getElementById('calcOrigTotal').textContent = '₱' + origTotal.toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        document.getElementById('calcSavings').textContent = '-₱' + totalSavings.toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        document.getElementById('calcFinalTotal').textContent = '₱' + finalTotal.toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        document.getElementById('calcDiscountPct').textContent = `${pct.toFixed(1)}% total discount`;
+      }
+
+      // ---------- Simulate Live Drop ----------
+      function triggerSimulatedDrop() {
+        const tpl = SIMULATED_DROPS[state.simIndex % SIMULATED_DROPS.length];
+        state.simIndex++;
+        const newPromo = {
+          ...tpl,
+          id: 'sim-' + Date.now(),
+          createdAt: new Date().toISOString()
+        };
+        state.promos.unshift(newPromo);
+        renderPromoGrid();
+        renderFbQueue();
+        showToast(newPromo.title, `${newPromo.discountText} · ${newPromo.minSpend}`, 'drop');
+        logAlert(newPromo.title, `${newPromo.discountText} (${newPromo.category}) — preview drop alert.`, 'drop');
+      }
+
+      // ---------- Live Custom HTTPS JSON Feed Poller ----------
+      async function fetchCustomFeed(url, isManual = false) {
+        const statusEl = document.getElementById('feedStatusText');
+        const modeBadge = document.getElementById('feedModeBadge');
+        try {
+          const parsedUrl = new URL(url);
+          if (parsedUrl.protocol !== 'https:') {
+            showToast('HTTPS Required', 'Custom live feed URL must start with https://', 'warning');
+            return;
+          }
+          statusEl.textContent = 'Polling ' + parsedUrl.hostname + '...';
+          const res = await fetch(parsedUrl.href, { cache: 'no-store' });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const data = await res.json();
+          const arr = Array.isArray(data) ? data : (Array.isArray(data.promos) ? data.promos : null);
+          if (!arr) throw new Error('JSON must be an array of promos');
+
+          let addedCount = 0;
+          const existingIds = new Set(state.promos.map(p => p.id));
+          arr.forEach((item, idx) => {
+            if (!item || !item.title) return;
+            const id = item.id || ('feed-' + idx + '-' + item.title.slice(0, 12));
+            if (!existingIds.has(id)) {
+              state.promos.unshift({
+                id,
+                title: String(item.title),
+                category: String(item.category || 'Payday / Events'),
+                badge: String(item.badge || 'LIVE'),
+                discountText: String(item.discountText || 'Special Offer'),
+                minSpend: String(item.minSpend || ''),
+                code: String(item.code || 'CLAIM-IN-APP'),
+                validUntil: String(item.validUntil || 'TBD'),
+                status: String(item.status || 'Active'),
+                description: String(item.description || ''),
+                url: safeUrl(item.url),
+                createdAt: new Date().toISOString()
+              });
+              addedCount++;
+            }
+          });
+
+          state.feedUrl = parsedUrl.href;
+          saveState();
+          statusEl.textContent = `Connected to ${parsedUrl.hostname} · ${arr.length} items checked.`;
+          document.getElementById('disconnectFeedBtn').classList.remove('hidden');
+          modeBadge.className = 'hidden sm:inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300';
+          modeBadge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 pulse-dot"></span> Custom Feed Live';
+
+          if (addedCount > 0 || isManual) {
+            renderPromoGrid();
+            showToast('Feed Updated', `Synced ${arr.length} promos (${addedCount} new).`, 'success');
+            logAlert('Custom Feed Synced', `${addedCount} new promos loaded from ${parsedUrl.hostname}.`, addedCount > 0 ? 'drop' : 'info');
+          }
+        } catch (err) {
+          statusEl.textContent = `Could not fetch feed (${err.message || 'error'}). Keeping current promos.`;
+          if (isManual) showToast('Feed Error', 'Check URL & CORS headers (public HTTPS JSON required).', 'warning');
+        }
+      }
+
+      function startPolling() {
+        if (state.pollTimer) clearInterval(state.pollTimer);
+        state.pollTimer = setInterval(() => {
+          if (!state.monitorRunning) return;
+          const nowStr = new Date().toLocaleTimeString('en-PH', { timeZone: 'Asia/Manila', hour: '2-digit', minute: '2-digit', second: '2-digit' });
+          document.getElementById('kpiLastCheck').textContent = 'Checked at ' + nowStr;
+          if (state.feedUrl) {
+            fetchCustomFeed(state.feedUrl, false);
+          }
+        }, Math.max(10, state.pollSeconds) * 1000);
+      }
+
+      // ---------- Clock & Auto-Rolling Countdowns ----------
+      function getNextCountdownTarget() {
+        const nowMs = Date.now();
+        const upcoming = SALE_CALENDAR.find(ev => new Date(ev.targetIso).getTime() > nowMs);
+        const live = SALE_CALENDAR.find(ev => ev.status === 'LIVE NOW');
+        return {
+          liveLabel: live ? `LIVE NOW: ${live.title}` : 'Daily Free Shipping Active',
+          targetEvent: upcoming || SALE_CALENDAR[0]
+        };
+      }
+      function updateClocks() {
+        const now = new Date();
+        document.getElementById('liveClock').textContent = now.toLocaleString('en-PH', {
+          timeZone: 'Asia/Manila',
+          month: 'short',
+          day: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit'
+        }) + ' PHT';
+
+        const { liveLabel, targetEvent } = getNextCountdownTarget();
+        const badgeEl = document.getElementById('heroEventBadge');
+        const titleEl = document.getElementById('heroTitle');
+        const cdLabelEl = document.getElementById('heroCountdownLabel');
+        if (badgeEl) badgeEl.textContent = liveLabel;
+        if (targetEvent) {
+          if (titleEl) titleEl.textContent = `${targetEvent.title} Countdown`;
+          if (cdLabelEl) cdLabelEl.textContent = `${targetEvent.title} Starts In`;
+        }
+
+        const targetMs = targetEvent ? new Date(targetEvent.targetIso).getTime() : now.getTime();
+        const diff = Math.max(0, targetMs - now.getTime());
+        const d = Math.floor(diff / 86400000);
+        const h = Math.floor((diff % 86400000) / 3600000);
+        const m = Math.floor((diff % 3600000) / 60000);
+        const s = Math.floor((diff % 60000) / 1000);
+        document.getElementById('cdDays').textContent = String(d).padStart(2, '0');
+        document.getElementById('cdHours').textContent = String(h).padStart(2, '0');
+        document.getElementById('cdMins').textContent = String(m).padStart(2, '0');
+        document.getElementById('cdSecs').textContent = String(s).padStart(2, '0');
+
+        // Midnight PHT countdown
+        const phtNow = new Date(now.toLocaleString('en-US', { timeZone: 'Asia/Manila' }));
+        const nextMid = new Date(phtNow);
+        nextMid.setHours(24, 0, 0, 0);
+        const md = Math.max(0, nextMid.getTime() - phtNow.getTime());
+        const mh = Math.floor(md / 3600000);
+        const mm = Math.floor((md % 3600000) / 60000);
+        const ms = Math.floor((md % 60000) / 1000);
+        document.getElementById('midnightCountdown').textContent =
+          `${String(mh).padStart(2, '0')}:${String(mm).padStart(2, '0')}:${String(ms).padStart(2, '0')}`;
+      }
+
+      // ---------- Theme ----------
+      function applyTheme() {
+        document.documentElement.classList.toggle('dark', state.darkMode);
+        const btn = document.getElementById('themeToggleBtn');
+        btn.innerHTML = `<i data-lucide="${state.darkMode ? 'sun' : 'moon'}" class="w-4 h-4"></i>`;
+        if (window.lucide) lucide.createIcons();
+      }
+
+      // ---------- Tab Switching ----------
+      function switchTab(tabName) {
+        state.activeTab = tabName;
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        const activePanel = document.getElementById('tab-' + tabName);
+        if (activePanel) activePanel.classList.remove('hidden');
+
+        document.querySelectorAll('.tab-btn').forEach(b => {
+          const isAct = b.dataset.tab === tabName;
+          b.className = `tab-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-t-xl text-sm whitespace-nowrap border-b-2 transition ${
+            isAct
+              ? 'font-semibold border-shopee text-shopee bg-white dark:bg-slate-900'
+              : 'font-medium border-transparent text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+          }`;
+        });
+      }
+
+      // ---------- Wire Events ----------
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      document.getElementById('searchInput').addEventListener('input', e => {
+        state.searchQuery = e.target.value;
+        renderPromoGrid();
+      });
+
+      document.getElementById('sortSelect').addEventListener('change', e => {
+        state.sortBy = e.target.value;
+        renderPromoGrid();
+      });
+
+      document.getElementById('simulateDropBtn').addEventListener('click', triggerSimulatedDrop);
+      document.getElementById('simulateDropBtn2').addEventListener('click', triggerSimulatedDrop);
+
+      document.getElementById('soundToggleBtn').addEventListener('click', () => {
+        state.soundEnabled = !state.soundEnabled;
+        saveState();
+        document.getElementById('soundToggleBtn').innerHTML = `<i data-lucide="${state.soundEnabled ? 'volume-2' : 'volume-x'}" class="w-4 h-4"></i>`;
+        if (window.lucide) lucide.createIcons();
+        if (state.soundEnabled) playChime();
+        showToast('Alert Sound', state.soundEnabled ? 'Chime enabled for live drops.' : 'Sound muted.', 'info');
+      });
+
+      document.getElementById('notifyToggleBtn').addEventListener('click', () => {
+        if ('Notification' in window) {
+          if (Notification.permission === 'default') {
+            Notification.requestPermission().then(perm => {
+              showToast('Browser Alerts', perm === 'granted' ? 'Desktop notifications enabled!' : 'Notifications blocked by browser.', perm === 'granted' ? 'success' : 'info');
+            }).catch(() => switchTab('alerts'));
+          } else {
+            switchTab('alerts');
+          }
+        } else {
+          switchTab('alerts');
+        }
+      });
+
+      document.getElementById('themeToggleBtn').addEventListener('click', () => {
+        state.darkMode = !state.darkMode;
+        saveState();
+        applyTheme();
+      });
+
+      document.getElementById('toggleMonitorBtn').addEventListener('click', () => {
+        state.monitorRunning = !state.monitorRunning;
+        const btn = document.getElementById('toggleMonitorBtn');
+        const status = document.getElementById('kpiMonitorStatus');
+        const dot = document.getElementById('monitorDot');
+        if (state.monitorRunning) {
+          btn.textContent = 'Pause';
+          status.textContent = 'Running';
+          status.className = 'text-lg font-extrabold text-emerald-600 dark:text-emerald-400';
+          dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-500 pulse-dot';
+        } else {
+          btn.textContent = 'Resume';
+          status.textContent = 'Paused';
+          status.className = 'text-lg font-extrabold text-slate-500';
+          dot.className = 'w-2.5 h-2.5 rounded-full bg-slate-400';
+        }
+      });
+
+      // Modal
+      const modal = document.getElementById('customPromoModal');
+      document.getElementById('addCustomPromoBtn').addEventListener('click', () => modal.classList.remove('hidden'));
+      document.getElementById('closeModalBtn').addEventListener('click', () => modal.classList.add('hidden'));
+      document.getElementById('cancelModalBtn').addEventListener('click', () => modal.classList.add('hidden'));
+      document.getElementById('customPromoForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const item = {
+          id: 'custom-' + Date.now(),
+          title: document.getElementById('cpTitle').value.trim(),
+          category: document.getElementById('cpCategory').value,
+          badge: 'CUSTOM',
+          discountText: document.getElementById('cpDiscount').value.trim(),
+          minSpend: document.getElementById('cpMinSpend').value.trim() || 'Check terms',
+          code: document.getElementById('cpCode').value.trim() || 'CLAIM-IN-APP',
+          validUntil: document.getElementById('cpValidUntil').value || 'TBD',
+          status: 'Active',
+          description: document.getElementById('cpDesc').value.trim() || 'Added manually to your live tracker.',
+          url: 'https://shopee.ph',
+          createdAt: new Date().toISOString()
+        };
+        state.customPromos.unshift(item);
+        state.promos.unshift(item);
+        saveState();
+        modal.classList.add('hidden');
+        e.target.reset();
+        renderPromoGrid();
+        renderFbQueue();
+        showToast('Promo Added!', `${item.title} (${item.discountText})`, 'success');
+        logAlert('Custom Promo Added', `${item.title} — ${item.discountText}`, 'success');
+      });
+
+      // Calculator inputs & presets
+      ['calcSubtotal', 'calcShipping', 'calcShipOff', 'calcPlatformOff', 'calcShopOff', 'calcCoins'].forEach(id => {
+        document.getElementById(id).addEventListener('input', updateCalculator);
+      });
+      document.querySelectorAll('.calc-preset').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const p = btn.dataset.preset;
+          if (p === 'fs') {
+            document.getElementById('calcShipOff').value = '115';
+          } else if (p === 'mall1k') {
+            document.getElementById('calcPlatformOff').value = '1000';
+          } else if (p === 'shake') {
+            document.getElementById('calcCoins').value = '80';
+          } else if (p === 'reset') {
+            document.getElementById('calcSubtotal').value = '1200';
+            document.getElementById('calcShipping').value = '65';
+            document.getElementById('calcShipOff').value = '65';
+            document.getElementById('calcPlatformOff').value = '150';
+            document.getElementById('calcShopOff').value = '50';
+            document.getElementById('calcCoins').value = '80';
+          }
+          updateCalculator();
+        });
+      });
+
+      document.getElementById('clearSavedBtn').addEventListener('click', () => {
+        state.savedIds.clear();
+        saveState();
+        renderSavedList();
+        renderPromoGrid();
+        updateKPIs();
+        showToast('Cleared', 'Saved vouchers cleared.', 'info');
+      });
+
+      document.getElementById('clearAlertsBtn').addEventListener('click', () => {
+        state.alerts = [];
+        renderAlerts();
+      });
+
+      // Custom Feed & Import/Export
+      document.getElementById('connectFeedBtn').addEventListener('click', () => {
+        const url = document.getElementById('feedUrlInput').value.trim();
+        state.pollSeconds = parseInt(document.getElementById('pollIntervalSelect').value, 10) || 30;
+        if (!url) {
+          showToast('Missing URL', 'Enter a public HTTPS JSON feed URL.', 'warning');
+          return;
+        }
+        fetchCustomFeed(url, true);
+        startPolling();
+      });
+
+      document.getElementById('disconnectFeedBtn').addEventListener('click', () => {
+        state.feedUrl = '';
+        saveState();
+        document.getElementById('feedUrlInput').value = '';
+        document.getElementById('disconnectFeedBtn').classList.add('hidden');
+        document.getElementById('feedStatusText').textContent = 'Disconnected. Using built-in preview feed.';
+        const modeBadge = document.getElementById('feedModeBadge');
+        modeBadge.className = 'hidden sm:inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300';
+        modeBadge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span> Preview Stream';
+        showToast('Disconnected', 'Reverted to preview feed.', 'info');
+      });
+
+      document.getElementById('importJsonPasteBtn').addEventListener('click', () => {
+        const raw = document.getElementById('jsonPasteInput').value.trim();
+        if (!raw) return showToast('Empty Input', 'Paste a JSON array of promos first.', 'warning');
+        try {
+          const arr = JSON.parse(raw);
+          if (!Array.isArray(arr)) throw new Error('Expected a JSON array');
+          let count = 0;
+          arr.forEach(item => {
+            if (item && item.title) {
+              const p = {
+                id: item.id || 'imp-' + Date.now() + '-' + count,
+                title: String(item.title),
+                category: String(item.category || 'Payday / Events'),
+                badge: String(item.badge || 'IMPORTED'),
+                discountText: String(item.discountText || 'Special Offer'),
+                minSpend: String(item.minSpend || ''),
+                code: String(item.code || 'CLAIM-IN-APP'),
+                validUntil: String(item.validUntil || 'TBD'),
+                status: String(item.status || 'Active'),
+                description: String(item.description || ''),
+                url: safeUrl(item.url),
+                createdAt: new Date().toISOString()
+              };
+              state.customPromos.unshift(p);
+              state.promos.unshift(p);
+              count++;
+            }
+          });
+          saveState();
+          renderPromoGrid();
+          showToast('Imported!', `Added ${count} promo(s) to Live Feed.`, 'success');
+          logAlert('JSON Imported', `${count} promo(s) imported manually.`, 'success');
+        } catch (err) {
+          showToast('Invalid JSON', err.message || 'Check JSON formatting.', 'warning');
+        }
+      });
+
+      document.getElementById('jsonFileInput').addEventListener('change', e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          document.getElementById('jsonPasteInput').value = String(ev.target.result || '');
+          document.getElementById('importJsonPasteBtn').click();
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+
+      document.getElementById('exportJsonBtn').addEventListener('click', () => {
+        try {
+          const blob = new Blob([JSON.stringify(state.promos, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'shopee_ph_promos.json';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          showToast('Exported', 'Downloaded shopee_ph_promos.json', 'success');
+        } catch (e) {
+          showToast('Export failed', 'Copy JSON manually from the text area.', 'warning');
+        }
+      });
+
+      document.getElementById('copySchemaBtn').addEventListener('click', () => {
+        copyText(document.getElementById('schemaSample').innerText, 'Sample JSON schema copied!');
+      });
+
+      // ---------- Init ----------
+      applyTheme();
+      if (state.feedUrl) {
+        document.getElementById('feedUrlInput').value = state.feedUrl;
+        document.getElementById('pollIntervalSelect').value = String(state.pollSeconds);
+      }
+      // FB Studio bindings
+      document.getElementById('fbPageNameInput').value = state.fbPageName;
+      document.getElementById('fbDefaultLinkInput').value = state.fbDefaultLink;
+      document.getElementById('fbDefaultToneSelect').value = state.fbDefaultTone;
+
+      document.getElementById('fbPageNameInput').addEventListener('input', e => {
+        state.fbPageName = e.target.value;
+        saveState();
+      });
+      document.getElementById('fbDefaultLinkInput').addEventListener('input', e => {
+        state.fbDefaultLink = e.target.value;
+        saveState();
+      });
+      document.getElementById('fbDefaultToneSelect').addEventListener('change', e => {
+        state.fbDefaultTone = e.target.value;
+        saveState();
+      });
+
+      document.querySelectorAll('.fb-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.fbFilter = btn.dataset.fbfilter;
+          document.querySelectorAll('.fb-filter-btn').forEach(b => {
+            const act = b.dataset.fbfilter === state.fbFilter;
+            b.className = `fb-filter-btn px-3 py-1 rounded-full text-xs font-semibold ${act ? 'bg-blue-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'}`;
+          });
+          renderFbQueue();
+        });
+      });
+
+      document.getElementById('openRoundupBtn').addEventListener('click', () => {
+        openFbModal({
+          id: 'daily-roundup',
+          kind: 'roundup',
+          title: 'Daily Shopee PH Promo Round-Up',
+          category: 'Round-Up',
+          badge: 'DAILY',
+          discountText: 'Top active promos + upcoming sales',
+          url: 'https://shopee.ph'
+        });
+      });
+
+      document.getElementById('closeFbModalBtn').addEventListener('click', () => {
+        document.getElementById('fbPostModal').classList.add('hidden');
+      });
+
+      document.querySelectorAll('.fb-tone-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeFbTone = btn.dataset.tone;
+          refreshFbModalContent();
+        });
+      });
+
+      ['fbOptDisclaimer', 'fbOptCta', 'fbOptHashtags', 'fbOptLink'].forEach(id => {
+        document.getElementById(id).addEventListener('change', refreshFbModalContent);
+      });
+
+      document.getElementById('fbCaptionTextarea').addEventListener('input', e => {
+        document.getElementById('fbCharCount').textContent = e.target.value.length + ' chars';
+      });
+
+      document.getElementById('fbCopyBtn').addEventListener('click', () => {
+        const text = document.getElementById('fbCaptionTextarea').value;
+        copyText(text, 'Facebook caption copied — ready to paste!');
+      });
+
+      document.getElementById('fbDownloadTxtBtn').addEventListener('click', () => {
+        try {
+          const text = document.getElementById('fbCaptionTextarea').value;
+          const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          const slug = (state.activeFbItem?.id || 'fb-post').replace(/[^a-z0-9_-]/gi, '_');
+          a.download = `shopee_${slug}.txt`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          showToast('Downloaded', 'Saved caption as .txt file.', 'success');
+        } catch (e) {
+          showToast('Download failed', 'Please copy the caption instead.', 'warning');
+        }
+      });
+
+      document.getElementById('fbMarkPostedBtn').addEventListener('click', () => {
+        if (!state.activeFbItem || state.activeFbItem.kind === 'roundup') return;
+        const id = state.activeFbItem.id;
+        if (state.postedIds.has(id)) {
+          state.postedIds.delete(id);
+          showToast('Unmarked', 'Moved back to Not Posted Yet.', 'info');
+        } else {
+          state.postedIds.add(id);
+          showToast('Marked as Posted!', 'Great job keeping your FB page updated.', 'success');
+          logAlert('Posted to FB Page', state.activeFbItem.title, 'success');
+        }
+        saveState();
+        refreshFbModalContent();
+        renderPromoGrid();
+        renderCalendar();
+        renderFbQueue();
+      });
+
+      renderCategoryChips();
+      renderPromoGrid();
+      renderCalendar();
+      renderSavedList();
+      renderAlerts();
+      renderFbQueue();
+      updateKPIs();
+      updateCalculator();
+      updateClocks();
+      setInterval(updateClocks, 1000);
+      startPolling();
+    })();
+  </script>
+</body>
+</html>
