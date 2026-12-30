@@ -127,7 +127,7 @@
               <span id="heroEventBadge">LIVE NOW: Dec 26–31 Payday Sale</span>
             </span>
             <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-black/20 text-xs font-medium">
-              Updated: Dec 30, 2026 · 9:15 AM PHT
+              Updated: Dec 30, 2026 · 8:17 PM PHT
             </span>
           </div>
           <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight">
@@ -292,7 +292,7 @@
       <div class="flex items-start gap-2.5 p-3.5 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/50 text-amber-900 dark:text-amber-200 text-xs">
         <i data-lucide="info" class="w-4 h-4 shrink-0 mt-0.5 text-amber-600 dark:text-amber-400"></i>
         <p>
-          <strong>Data note:</strong> Updated for <strong>Dec 30, 2026 (PHT)</strong> from public Shopee PH &amp; promo pages. Automatic drop alerts currently use a local preview monitor until you connect your own public HTTPS JSON feed in the <strong>Live Feed Setup</strong> tab. Always confirm final voucher quotas and terms at Shopee checkout.
+          <strong>Data note:</strong> Refreshed <strong>Dec 30, 2026 · 8:17 PM PHT</strong> (Last-Call Year-End &amp; 1.1 Eve prep) from public Shopee PH &amp; coupon pages. Automatic drop alerts currently use a local preview monitor until you connect your own public HTTPS JSON feed in the <strong>Live Feed Setup</strong> tab. Always confirm final voucher quotas and terms at Shopee checkout.
         </p>
       </div>
 
@@ -484,6 +484,35 @@
             <i data-lucide="copy" class="w-3.5 h-3.5"></i>
             Copy Comment
           </button>
+        </div>
+
+        <!-- PERMANENT SURPRISE: Best Time to Post on FB (Live PHT Indicator) -->
+        <div class="p-3.5 rounded-xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/50 space-y-2">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300 flex items-center gap-1.5">
+              <i data-lucide="clock" class="w-3.5 h-3.5"></i>
+              Best FB Page Posting Windows (PHT)
+            </span>
+            <span id="bestPostNowBadge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-white dark:bg-slate-900 border border-amber-200 dark:border-amber-800 text-amber-800 dark:text-amber-200">Checking window...</span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px]">
+            <div data-window="7-9" class="post-win p-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900">
+              <div class="font-bold">7:30–9:00 AM</div>
+              <div class="text-slate-500 dark:text-slate-400">Morning scroll</div>
+            </div>
+            <div data-window="11-13" class="post-win p-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900">
+              <div class="font-bold">11:30 AM–1:30 PM</div>
+              <div class="text-slate-500 dark:text-slate-400">Lunch break</div>
+            </div>
+            <div data-window="19-21" class="post-win p-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900">
+              <div class="font-bold">7:00–9:30 PM</div>
+              <div class="text-slate-500 dark:text-slate-400">Prime evening</div>
+            </div>
+            <div data-window="23-24" class="post-win p-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900">
+              <div class="font-bold">11:00–11:45 PM</div>
+              <div class="text-slate-500 dark:text-slate-400">Pre-midnight drop</div>
+            </div>
+          </div>
         </div>
 
         <!-- Filter Buttons -->
@@ -783,130 +812,130 @@
       // ---------- Grounded Seed Data (Verified Dec 29, 2026) ----------
       const SEED_PROMOS = [
         {
-          id: 'payday-dec-30-fs',
-          title: 'Dec 30 Free Shipping ₱0 Min Spend',
+          id: 'eve-1-1-countdown',
+          title: '1.1 New Year Sale Eve (Midnight Tomorrow!)',
+          category: 'Payday / Events',
+          badge: 'UPCOMING',
+          discountText: '₱0 Min Spend + Mega Vouchers',
+          minSpend: 'Check app 12 AM–2 AM',
+          code: 'CHECK-AT-12AM',
+          validUntil: '2027-01-03',
+          status: 'Upcoming',
+          createdAt: '2026-12-30T20:15:00+08:00',
+          description: 'Less than 28 hours to 1.1 New Year Sale (Fri, Jan 1; wider window Dec 31–Jan 3). Add wishlist items to cart tonight so you can check out fast at midnight!',
+          url: 'https://shopee.ph/m/1-1'
+        },
+        {
+          id: 'payday-last-call-fs',
+          title: 'Free Shipping ₱0 Min Spend (Claim Tonight)',
           category: 'Free Shipping',
           badge: 'LIVE',
           discountText: 'Up to ₱115 Off Shipping',
           minSpend: '₱0 Min Spend',
           code: 'CLAIM-IN-APP',
-          validUntil: '2026-12-30',
+          validUntil: '2026-12-31',
           status: 'Active',
-          createdAt: '2026-12-30T08:00:00+08:00',
-          description: 'Active for claim today on Shopee PH Payday & Araw-Araw hubs! Note: the separate 100% Off ₱0 Min Spend voucher is already showing Fully Redeemed—check again at midnight.',
+          createdAt: '2026-12-30T20:00:00+08:00',
+          description: 'Still claimable on the Dec 26–31 Payday Sale hub. Midnight refresh drops in under 4 hours—grab fresh vouchers early before they hit Fully Redeemed.',
           url: 'https://shopee.ph/m/payday-sale'
         },
         {
-          id: 'dec-30-payday-countdown',
-          title: 'Dec 26–31 Payday Sale (Last 2 Days!)',
+          id: 'sitewide-1200-lastcall',
+          title: 'Last Call: 22% Off Sitewide (Cap ₱1,200)',
           category: 'Payday / Events',
-          badge: 'LIVE',
-          discountText: 'Up to 70% Off Flash Picks',
+          badge: 'HOT',
+          discountText: 'Up to ₱1,200 Off',
+          minSpend: '₱2,500 Min Spend',
+          code: 'CLAIM-IN-APP',
+          validUntil: '2026-12-31',
+          status: 'Active',
+          createdAt: '2026-12-30T19:45:00+08:00',
+          description: 'Big-ticket year-end voucher listed expiring Dec 31, 2026. Stack with Free Shipping and check eligibility inside your Shopee voucher wallet.',
+          url: 'https://shopee.ph'
+        },
+        {
+          id: 'coins-18-cb-lastcall',
+          title: 'Last Call: 18% Coins Cashback',
+          category: 'Coins & VIP',
+          badge: 'BONUS',
+          discountText: 'Up to 300 Coins Back',
           minSpend: 'Selected categories',
           code: 'CLAIM-IN-APP',
           validUntil: '2026-12-31',
           status: 'Active',
-          createdAt: '2026-12-30T07:30:00+08:00',
-          description: 'Final stretch of the 2026 Year-End Payday Sale. Look out for 12.30 EXCLUSIVE tags (e.g., ZEESEA Setting Spray -64% ₱323, EVA Charger Pouch -78% ₱79) and the 12NN–2PM price drop window.',
-          url: 'https://shopee.ph/m/payday-sale'
-        },
-        {
-          id: 'one-one-2027-prep',
-          title: '1.1 New Year Sale (Starts in 2 Days!)',
-          category: 'Payday / Events',
-          badge: 'UPCOMING',
-          discountText: 'New Year Vouchers & Drops',
-          minSpend: 'Check app at midnight',
-          code: 'CHECK-AT-12AM',
-          validUntil: '2027-01-03',
-          status: 'Upcoming',
-          createdAt: '2026-12-30T07:00:00+08:00',
-          description: 'First double-date sale of 2027 (Fri, Jan 1; wider window Dec 31–Jan 3). Add wishlist items to cart early so you can compare final prices after vouchers.',
-          url: 'https://shopee.ph/m/1-1'
-        },
-        {
-          id: 'yearend-new-user-60',
-          title: 'Year-End New User 60% Off Voucher',
-          category: 'Payday / Events',
-          badge: 'DEAL',
-          discountText: '60% Off (Cap ₱150)',
-          minSpend: '₱300 Min Spend',
-          code: 'CLAIM-IN-APP',
-          validUntil: '2026-12-31',
-          status: 'Active',
-          createdAt: '2026-12-30T06:00:00+08:00',
-          description: 'One-time voucher for new Shopee PH users on selected shops. Verify exact eligibility and caps inside your Shopee voucher wallet.',
+          createdAt: '2026-12-30T19:30:00+08:00',
+          description: 'Year-end 18% coins cashback voucher (up to 300 coins) listed valid until Dec 31. Also look for 15% cashback vouchers capped at ₱80–₱300.',
           url: 'https://shopee.ph'
         },
         {
-          id: 'yearend-existing-20',
-          title: 'Existing User 20% Off Voucher',
+          id: 'spaylater-150-dec31',
+          title: 'SPayLater Promo: Up to ₱150 Off',
           category: 'Coins & VIP',
           badge: 'DEAL',
-          discountText: '20% Off (Cap ₱80)',
-          minSpend: '₱500 Min Spend',
+          discountText: 'Up to ₱150 Off',
+          minSpend: 'SPayLater checkout',
           code: 'CLAIM-IN-APP',
           validUntil: '2026-12-31',
           status: 'Active',
-          createdAt: '2026-12-30T06:00:00+08:00',
-          description: 'Year-end voucher for existing users on select shops. Also check for 15% Coins Cashback (capped at ₱80, min spend ₱500).',
+          createdAt: '2026-12-30T19:15:00+08:00',
+          description: 'Year-end SPayLater discount voucher expiring Dec 31, 2026. Always check installment terms and fees before confirming checkout.',
           url: 'https://shopee.ph'
         },
         {
-          id: 'apple-mall-12500',
-          title: 'Apple Flagship Store (Shopee Mall)',
+          id: 'shopee-live-50-dec31',
+          title: 'Shopee Live 50% Off Selected Brands',
           category: 'Shopee Mall',
           badge: 'FLASH',
-          discountText: 'Up to ₱12,500 Off',
-          minSpend: 'Selected Apple items',
+          discountText: 'Up to 50% Off',
+          minSpend: 'Live sessions only',
           code: 'CLAIM-IN-APP',
-          validUntil: '2027-01-01',
+          validUntil: '2026-12-31',
           status: 'Active',
-          createdAt: '2026-12-30T05:30:00+08:00',
-          description: 'Featured Shopee Mall promo with up to ₱12,500 off selected Apple products plus up to 24 months 0% installment via UnionBank PayEasy.',
+          createdAt: '2026-12-30T19:00:00+08:00',
+          description: 'Watch participating Shopee Live streams tonight and tomorrow for up to 50% off live-exclusive brand vouchers.',
           url: 'https://shopee.ph'
         },
         {
-          id: 'brand-vouchers-dec31',
-          title: 'Year-End Brand Drops (Beauty & Home)',
+          id: 'mall-lastcall-brands',
+          title: 'Brand Vouchers Expiring Dec 31',
           category: 'Shopee Mall',
           badge: 'HOT',
-          discountText: 'Up to 60% / ₱1,200 Off',
+          discountText: '₱400–₱1,200 Off',
           minSpend: 'Brand-specific',
           code: 'CLAIM-IN-APP',
           validUntil: '2026-12-31',
           status: 'Active',
-          createdAt: '2026-12-30T05:00:00+08:00',
-          description: 'Expiring Dec 31 highlights: BLK Cosmetics up to 60% off, Kérastase up to 50% off, Lancôme ₱1,200 off, Crocs ₱400 off, Jisulife ₱400 off.',
+          createdAt: '2026-12-30T18:30:00+08:00',
+          description: 'Last-call official store picks: Lancôme ₱1,200 off, Jisulife ₱400 off, Puma 20% off, adidas 10% off, Xiaomi up to 20% off, Anta ₱120 off, Olay 10% off, Deli Stationery ₱25 off (min ₱500).',
           url: 'https://shopee.ph/m/payday-sale'
         },
         {
-          id: 'shopee-vip-shake-dec30',
-          title: 'Shopee VIP Shake & Free 1-Mo Trial',
+          id: 'vip-benefits-2027',
+          title: 'Shopee VIP Shake & Benefits',
           category: 'Coins & VIP',
           badge: 'BONUS',
-          discountText: 'Up to 80 Coins / Free Trial',
+          discountText: 'Up to 80 Coins / Trial',
           minSpend: 'Eligible VIP users',
           code: 'CLAIM-IN-APP',
           validUntil: '2027-02-28',
           status: 'Active',
-          createdAt: '2026-12-30T04:00:00+08:00',
-          description: 'Play Shopee Shake for up to 80 coins during the Payday Sale (through Dec 31). Free 1-month Shopee VIP trial promo listed valid until Feb 28, 2027.',
+          createdAt: '2026-12-30T18:00:00+08:00',
+          description: 'Payday Shopee Shake (up to 80 coins) runs through Dec 31. Free 1-month Shopee VIP trial promo remains listed valid until Feb 28, 2027.',
           url: 'https://shopee.ph'
         },
         {
-          id: 'load-dec30-pack',
-          title: 'Dec 30 Load Deals: 10% Off Packs',
-          category: 'Load & Bills',
+          id: 'new-user-50-60',
+          title: 'New User Welcome Vouchers',
+          category: 'Payday / Events',
           badge: 'DEAL',
-          discountText: '₱89 (99-pack) / ₱53 (59-pack)',
-          minSpend: 'No min spend',
-          code: 'AUTO-APPLIED',
+          discountText: '50%–60% Off (Cap ₱70–₱150)',
+          minSpend: '₱70–₱300 Min Spend',
+          code: 'CLAIM-IN-APP',
           validUntil: '2026-12-31',
           status: 'Active',
-          createdAt: '2026-12-30T03:00:00+08:00',
-          description: 'Active Payday load picks: NEW SAYA ALL 99, POWER ALL SHARE 99, ALLSURF99 & DITO Level-Up 99 at ₱89 each; Go59 & POWER ALL 59 (5G) at ₱53.',
-          url: 'https://shopee.ph/m/payday-sale'
+          createdAt: '2026-12-30T17:30:00+08:00',
+          description: 'First-order year-end vouchers for new Shopee PH accounts (60% off min ₱300 cap ₱150; 50% off min ₱70 cap ₱70) on selected shops.',
+          url: 'https://shopee.ph'
         }
       ];
 
@@ -1088,7 +1117,7 @@
       const state = {
         promos: [...SEED_PROMOS, ...(persisted.customPromos || [])],
         customPromos: persisted.customPromos || [],
-        savedIds: new Set(persisted.savedIds || ['payday-dec-30-fs', 'one-one-2027-prep']),
+        savedIds: new Set(persisted.savedIds || ['eve-1-1-countdown', 'payday-last-call-fs']),
         reminderIds: new Set(persisted.reminderIds || ['cal-1-1']),
         activeCategory: 'All',
         searchQuery: '',
@@ -1342,7 +1371,7 @@
               </div>
 
               <div class="px-4 py-3 bg-slate-50 dark:bg-slate-800/50 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
-                <span class="text-[11px] text-slate-500 dark:text-slate-400">Valid till: <strong class="text-slate-700 dark:text-slate-200">${escapeHtml(p.validUntil || 'TBD')}</strong></span>
+                <span class="text-[11px] text-slate-500 dark:text-slate-400">Valid till: <strong class="${p.validUntil === '2026-12-30' || p.validUntil === '2026-12-31' ? 'text-red-600 dark:text-red-400' : 'text-slate-700 dark:text-slate-200'}">${escapeHtml(p.validUntil || 'TBD')}${p.validUntil === '2026-12-31' ? ' · Last Call!' : ''}</strong></span>
                 <div class="flex items-center gap-1.5 flex-wrap justify-end">
                   <button data-fb-promo="${escapeHtml(p.id)}" title="Generate ready-to-post Facebook caption" class="fb-promo-btn inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg ${state.postedIds.has(p.id) ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800' : 'bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800 hover:bg-blue-600 hover:text-white'} text-[11px] font-semibold transition">
                     <i data-lucide="${state.postedIds.has(p.id) ? 'check-circle' : 'share-2'}" class="w-3 h-3"></i>
@@ -1914,6 +1943,23 @@
         const ms = Math.floor((md % 60000) / 1000);
         document.getElementById('midnightCountdown').textContent =
           `${String(mh).padStart(2, '0')}:${String(mm).padStart(2, '0')}:${String(ms).padStart(2, '0')}`;
+
+        // Update live FB best-time-to-post window indicator
+        const hr = phtNow.getHours() + phtNow.getMinutes() / 60;
+        let activeWin = '';
+        let winLabel = 'Prep drafts for next peak window';
+        if (hr >= 7.5 && hr <= 9) { activeWin = '7-9'; winLabel = '🔥 Peak Now: Morning Scroll'; }
+        else if (hr >= 11.5 && hr <= 13.5) { activeWin = '11-13'; winLabel = '🔥 Peak Now: Lunch Break'; }
+        else if (hr >= 19 && hr <= 21.5) { activeWin = '19-21'; winLabel = '🔥 Peak Now: Prime Evening'; }
+        else if (hr >= 23 && hr <= 23.85) { activeWin = '23-24'; winLabel = '🔥 Peak Now: Pre-Midnight Drop!'; }
+        const badgeNow = document.getElementById('bestPostNowBadge');
+        if (badgeNow) badgeNow.textContent = winLabel;
+        document.querySelectorAll('.post-win').forEach(el => {
+          const isAct = el.dataset.window === activeWin;
+          el.className = isAct
+            ? 'post-win p-2 rounded-lg border-2 border-shopee bg-shopee-light dark:bg-shopee/20 text-shopee shadow-sm'
+            : 'post-win p-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900';
+        });
       }
 
       // ---------- Theme ----------
