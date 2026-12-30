@@ -127,7 +127,7 @@
               <span id="heroEventBadge">LIVE NOW: Dec 26–31 Payday Sale</span>
             </span>
             <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-black/20 text-xs font-medium">
-              Next Drop: Midnight 12:00 AM PHT
+              Updated: Dec 30, 2026 · 9:15 AM PHT
             </span>
           </div>
           <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight">
@@ -292,7 +292,7 @@
       <div class="flex items-start gap-2.5 p-3.5 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/50 text-amber-900 dark:text-amber-200 text-xs">
         <i data-lucide="info" class="w-4 h-4 shrink-0 mt-0.5 text-amber-600 dark:text-amber-400"></i>
         <p>
-          <strong>Data note:</strong> Seeded with verified Shopee PH promo schedules as of late Dec 2026. Automatic drop alerts currently use a local preview monitor until you connect your own public HTTPS JSON feed in the <strong>Live Feed Setup</strong> tab. Always confirm final voucher quotas and terms at Shopee checkout.
+          <strong>Data note:</strong> Updated for <strong>Dec 30, 2026 (PHT)</strong> from public Shopee PH &amp; promo pages. Automatic drop alerts currently use a local preview monitor until you connect your own public HTTPS JSON feed in the <strong>Live Feed Setup</strong> tab. Always confirm final voucher quotas and terms at Shopee checkout.
         </p>
       </div>
 
@@ -469,6 +469,21 @@
               <option value="detailed">Detailed Value Breakdown</option>
             </select>
           </div>
+        </div>
+
+        <!-- PERMANENT SURPRISE: 1-Click Pinned Follow Comment -->
+        <div class="p-3.5 rounded-xl bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-900/50 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="min-w-0">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-blue-700 dark:text-blue-300 flex items-center gap-1.5">
+              <i data-lucide="pin" class="w-3.5 h-3.5"></i>
+              Quick Pinned Comment (Grow Followers)
+            </div>
+            <p id="pinnedFollowCommentText" class="text-xs text-slate-700 dark:text-slate-200 mt-1 leading-snug">Bago ka mag-checkout, follow mo muna 'tong page na 'to! 🧡 Daily Shopee PH voucher drops, free shipping alerts, at payday sale reminders — walang spam, puro legit tipid updates lang para hindi ka ma-late sa midnight drops. Save mo na rin para sure! 😉</p>
+          </div>
+          <button id="copyPinnedCommentBtn" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition shrink-0">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+            Copy Comment
+          </button>
         </div>
 
         <!-- Filter Buttons -->
@@ -696,6 +711,10 @@
             <input id="fbOptLink" type="checkbox" checked class="rounded border-slate-300 text-blue-600 focus:ring-blue-500" />
             <span>Include link</span>
           </label>
+          <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+            <input id="fbOptAffiliate" type="checkbox" checked class="rounded border-slate-300 text-blue-600 focus:ring-blue-500" />
+            <span>Add "Affiliate only / Safe checkout" note</span>
+          </label>
         </div>
 
         <!-- Editable Caption Textarea -->
@@ -764,116 +783,130 @@
       // ---------- Grounded Seed Data (Verified Dec 29, 2026) ----------
       const SEED_PROMOS = [
         {
-          id: 'payday-dec-26-31',
-          title: 'Dec 26–31 Payday Sale 2026',
-          category: 'Payday / Events',
+          id: 'payday-dec-30-fs',
+          title: 'Dec 30 Free Shipping ₱0 Min Spend',
+          category: 'Free Shipping',
           badge: 'LIVE',
-          discountText: 'Shipping up to ₱115 Off',
+          discountText: 'Up to ₱115 Off Shipping',
           minSpend: '₱0 Min Spend',
           code: 'CLAIM-IN-APP',
-          validUntil: '2026-12-31',
+          validUntil: '2026-12-30',
           status: 'Active',
-          createdAt: '2026-12-26T00:00:00+08:00',
-          description: 'Year-end Payday Sale on Shopee PH. Includes free shipping voucher drops, electronics/beauty flash deals, and midnight checkout promos.',
+          createdAt: '2026-12-30T08:00:00+08:00',
+          description: 'Active for claim today on Shopee PH Payday & Araw-Araw hubs! Note: the separate 100% Off ₱0 Min Spend voucher is already showing Fully Redeemed—check again at midnight.',
           url: 'https://shopee.ph/m/payday-sale'
         },
         {
-          id: 'daily-fs-araw-araw',
-          title: 'Free Shipping & Discounts Araw-Araw',
-          category: 'Free Shipping',
-          badge: 'DAILY',
-          discountText: 'Up to 100% / ₱115 Off',
-          minSpend: '₱0 Min Spend',
+          id: 'dec-30-payday-countdown',
+          title: 'Dec 26–31 Payday Sale (Last 2 Days!)',
+          category: 'Payday / Events',
+          badge: 'LIVE',
+          discountText: 'Up to 70% Off Flash Picks',
+          minSpend: 'Selected categories',
           code: 'CLAIM-IN-APP',
           validUntil: '2026-12-31',
           status: 'Active',
-          createdAt: '2026-12-29T00:00:00+08:00',
-          description: 'Daily free shipping vouchers with ₱0 minimum spend. Note: high-demand drops may hit "Fully Redeemed" fast—check again at midnight.',
-          url: 'https://shopee.ph/m/daily-free-shipping'
+          createdAt: '2026-12-30T07:30:00+08:00',
+          description: 'Final stretch of the 2026 Year-End Payday Sale. Look out for 12.30 EXCLUSIVE tags (e.g., ZEESEA Setting Spray -64% ₱323, EVA Charger Pouch -78% ₱79) and the 12NN–2PM price drop window.',
+          url: 'https://shopee.ph/m/payday-sale'
         },
         {
-          id: 'one-one-2027',
-          title: '1.1 New Year Sale Kickoff',
+          id: 'one-one-2027-prep',
+          title: '1.1 New Year Sale (Starts in 2 Days!)',
           category: 'Payday / Events',
           badge: 'UPCOMING',
-          discountText: 'New Year Vouchers',
-          minSpend: 'Terms at midnight',
+          discountText: 'New Year Vouchers & Drops',
+          minSpend: 'Check app at midnight',
           code: 'CHECK-AT-12AM',
           validUntil: '2027-01-03',
           status: 'Upcoming',
-          createdAt: '2026-12-25T10:00:00+08:00',
-          description: 'First double-date sale of 2027 on Friday, Jan 1 (wider New Year window Dec 31–Jan 3). Add items to cart early and compare final totals.',
+          createdAt: '2026-12-30T07:00:00+08:00',
+          description: 'First double-date sale of 2027 (Fri, Jan 1; wider window Dec 31–Jan 3). Add wishlist items to cart early so you can compare final prices after vouchers.',
           url: 'https://shopee.ph/m/1-1'
         },
         {
-          id: 'shopee-vip-free-month',
-          title: 'Shopee VIP Free 1-Month Trial',
+          id: 'yearend-new-user-60',
+          title: 'Year-End New User 60% Off Voucher',
+          category: 'Payday / Events',
+          badge: 'DEAL',
+          discountText: '60% Off (Cap ₱150)',
+          minSpend: '₱300 Min Spend',
+          code: 'CLAIM-IN-APP',
+          validUntil: '2026-12-31',
+          status: 'Active',
+          createdAt: '2026-12-30T06:00:00+08:00',
+          description: 'One-time voucher for new Shopee PH users on selected shops. Verify exact eligibility and caps inside your Shopee voucher wallet.',
+          url: 'https://shopee.ph'
+        },
+        {
+          id: 'yearend-existing-20',
+          title: 'Existing User 20% Off Voucher',
+          category: 'Coins & VIP',
+          badge: 'DEAL',
+          discountText: '20% Off (Cap ₱80)',
+          minSpend: '₱500 Min Spend',
+          code: 'CLAIM-IN-APP',
+          validUntil: '2026-12-31',
+          status: 'Active',
+          createdAt: '2026-12-30T06:00:00+08:00',
+          description: 'Year-end voucher for existing users on select shops. Also check for 15% Coins Cashback (capped at ₱80, min spend ₱500).',
+          url: 'https://shopee.ph'
+        },
+        {
+          id: 'apple-mall-12500',
+          title: 'Apple Flagship Store (Shopee Mall)',
+          category: 'Shopee Mall',
+          badge: 'FLASH',
+          discountText: 'Up to ₱12,500 Off',
+          minSpend: 'Selected Apple items',
+          code: 'CLAIM-IN-APP',
+          validUntil: '2027-01-01',
+          status: 'Active',
+          createdAt: '2026-12-30T05:30:00+08:00',
+          description: 'Featured Shopee Mall promo with up to ₱12,500 off selected Apple products plus up to 24 months 0% installment via UnionBank PayEasy.',
+          url: 'https://shopee.ph'
+        },
+        {
+          id: 'brand-vouchers-dec31',
+          title: 'Year-End Brand Drops (Beauty & Home)',
+          category: 'Shopee Mall',
+          badge: 'HOT',
+          discountText: 'Up to 60% / ₱1,200 Off',
+          minSpend: 'Brand-specific',
+          code: 'CLAIM-IN-APP',
+          validUntil: '2026-12-31',
+          status: 'Active',
+          createdAt: '2026-12-30T05:00:00+08:00',
+          description: 'Expiring Dec 31 highlights: BLK Cosmetics up to 60% off, Kérastase up to 50% off, Lancôme ₱1,200 off, Crocs ₱400 off, Jisulife ₱400 off.',
+          url: 'https://shopee.ph/m/payday-sale'
+        },
+        {
+          id: 'shopee-vip-shake-dec30',
+          title: 'Shopee VIP Shake & Free 1-Mo Trial',
           category: 'Coins & VIP',
           badge: 'BONUS',
-          discountText: 'Free 1-Mo Subscription',
-          minSpend: 'Eligible users',
+          discountText: 'Up to 80 Coins / Free Trial',
+          minSpend: 'Eligible VIP users',
           code: 'CLAIM-IN-APP',
           validUntil: '2027-02-28',
           status: 'Active',
-          createdAt: '2026-12-25T08:00:00+08:00',
-          description: 'Listed validity until Feb 28, 2027. Check eligibility, renewal terms, and Daily Shopee Shake (up to 80 coins during double-date sales).',
+          createdAt: '2026-12-30T04:00:00+08:00',
+          description: 'Play Shopee Shake for up to 80 coins during the Payday Sale (through Dec 31). Free 1-month Shopee VIP trial promo listed valid until Feb 28, 2027.',
           url: 'https://shopee.ph'
         },
         {
-          id: 'shopee-mall-hourly-1k',
-          title: 'Sigurado sa Shopee Mall Hourly Drop',
-          category: 'Shopee Mall',
-          badge: 'FLASH',
-          discountText: 'Up to ₱1,000 Off',
-          minSpend: 'Selected Mall brands',
-          code: 'CHECK-AT-12AM',
-          validUntil: '2027-01-02',
-          status: 'Upcoming',
-          createdAt: '2026-12-28T12:00:00+08:00',
-          description: 'Recurring major double-date sale perk: hourly ₱1,000 off vouchers for eligible Shopee Mall items with easy returns and warranties.',
-          url: 'https://shopee.ph/m/1-1'
-        },
-        {
-          id: 'load-dito-99',
-          title: 'DITO Level-Up 99 (30 Days) Load Deal',
+          id: 'load-dec30-pack',
+          title: 'Dec 30 Load Deals: 10% Off Packs',
           category: 'Load & Bills',
           badge: 'DEAL',
-          discountText: '₱89 (Save ₱10)',
-          minSpend: '₱89',
+          discountText: '₱89 (99-pack) / ₱53 (59-pack)',
+          minSpend: 'No min spend',
           code: 'AUTO-APPLIED',
           validUntil: '2026-12-31',
           status: 'Active',
-          createdAt: '2026-12-28T09:00:00+08:00',
-          description: 'Discounted mobile load spotted on Shopee PH Payday Sale Hub. Pay with ShopeePay for eligible bills/load cashback promos.',
-          url: 'https://shopee.ph/m/payday-sale-1'
-        },
-        {
-          id: 'load-go59-powerall',
-          title: 'Go59 / POWER ALL 59 (5G Data)',
-          category: 'Load & Bills',
-          badge: 'DEAL',
-          discountText: '₱53 (Save ₱6)',
-          minSpend: '₱53',
-          code: 'AUTO-APPLIED',
-          validUntil: '2026-12-31',
-          status: 'Active',
-          createdAt: '2026-12-28T09:30:00+08:00',
-          description: 'Discounted promo load packs listed during Dec 26–31 Payday Sale. Also watch DATA 50, SAYA ALL 50, and EasySURF50 at ₱45.',
-          url: 'https://shopee.ph/m/payday-sale-1'
-        },
-        {
-          id: 'midnight-stack-tip',
-          title: 'Midnight Voucher Stacking Window',
-          category: 'Free Shipping',
-          badge: 'RECURRING',
-          discountText: '12:00 AM–2:00 AM PHT',
-          minSpend: 'Stack FS + Shop + Coins',
-          code: 'AUTO-STACK',
-          validUntil: '2027-12-31',
-          status: 'Active',
-          createdAt: '2026-12-27T00:00:00+08:00',
-          description: 'Collect Free Shipping and Cashback icons before checkout. Stack a platform voucher, shop voucher, and Shopee Coins in the first 2 hours.',
-          url: 'https://shopee.ph'
+          createdAt: '2026-12-30T03:00:00+08:00',
+          description: 'Active Payday load picks: NEW SAYA ALL 99, POWER ALL SHARE 99, ALLSURF99 & DITO Level-Up 99 at ₱89 each; Go59 & POWER ALL 59 (5G) at ₱53.',
+          url: 'https://shopee.ph/m/payday-sale'
         }
       ];
 
@@ -1055,7 +1088,7 @@
       const state = {
         promos: [...SEED_PROMOS, ...(persisted.customPromos || [])],
         customPromos: persisted.customPromos || [],
-        savedIds: new Set(persisted.savedIds || ['payday-dec-26-31', 'one-one-2027']),
+        savedIds: new Set(persisted.savedIds || ['payday-dec-30-fs', 'one-one-2027-prep']),
         reminderIds: new Set(persisted.reminderIds || ['cal-1-1']),
         activeCategory: 'All',
         searchQuery: '',
@@ -1069,9 +1102,9 @@
         pollTimer: null,
         simIndex: 0,
         postedIds: new Set(persisted.postedIds || []),
-        fbPageName: persisted.fbPageName || '',
+        fbPageName: persisted.fbPageName || 'Shoppeeng Spree',
         fbDefaultLink: persisted.fbDefaultLink || '',
-        fbDefaultTone: persisted.fbDefaultTone || 'trustworthy',
+        fbDefaultTone: persisted.fbDefaultTone || 'taglish',
         fbFilter: 'all',
         activeFbItem: null,
         activeFbTone: persisted.fbDefaultTone || 'trustworthy',
@@ -1551,6 +1584,11 @@
         const includeCta = opts.cta;
         const includeHashtags = opts.hashtags;
         const includeLink = opts.link;
+        const affiliateNote = opts.affiliate
+          ? (tone === 'taglish'
+              ? '\n\n🛡️ Note: Affiliate page lang po kami — walang direct selling o payment dito; lahat ng checkout ay safe sa loob ng Shopee app.'
+              : '\n\n🛡️ Affiliate Note: We do not sell directly or collect payments here. All checkouts happen safely inside the official Shopee app.')
+          : '';
 
         const disclaimer = includeDisclaimer
           ? (tone === 'taglish'
@@ -1575,12 +1613,12 @@
           const promoBullets = livePromos.map(p => `• ${p.title} — ${p.discountText}${p.minSpend ? ` (${p.minSpend})` : ''}`).join('\n');
           const eventBullets = nextEvents.map(e => `• ${e.title}: ${e.dateLabel}`).join('\n');
           if (tone === 'taglish') {
-            return `🔥 SHOPEE PH PROMO & VOUCHER ROUND-UP! 🧡\n\nMga ka-tipid! Narito ang mga latest active promos at paparating na sale events na dapat bantayan:\n\n✅ LIVE / ACTIVE PROMOS:\n${promoBullets}\n\n📅 UPCOMING EVENTS:\n${eventBullets}${cta}${disclaimer}${linkLine}${signOff}${tags}`;
+            return `🔥 SHOPEE PH PROMO & VOUCHER ROUND-UP! 🧡\n\nMga ka-tipid! Narito ang mga latest active promos at paparating na sale events na dapat bantayan:\n\n✅ LIVE / ACTIVE PROMOS:\n${promoBullets}\n\n📅 UPCOMING EVENTS:\n${eventBullets}${cta}${disclaimer}${affiliateNote}${linkLine}${signOff}${tags}`;
           }
           if (tone === 'short') {
             return `📢 Today's Shopee PH Promo Snapshot:\n\n${promoBullets}\n\nNext big event: ${nextEvents[1] ? nextEvents[1].title + ' (' + nextEvents[1].dateLabel + ')' : nextEvents[0].title}${linkLine}${disclaimer}${signOff}${tags}`;
           }
-          return `🧡 Shopee PH Promo, Voucher & Sale Round-Up\n\nHere's a quick, honest checklist of today's active Shopee PH deals and upcoming sale dates so you can plan your cart smartly:\n\n🔥 Active Promos & Deals:\n${promoBullets}\n\n📅 Upcoming Sale Dates:\n${eventBullets}${cta}${disclaimer}${linkLine}${signOff}${tags}`;
+          return `🧡 Shopee PH Promo, Voucher & Sale Round-Up\n\nHere's a quick, honest checklist of today's active Shopee PH deals and upcoming sale dates so you can plan your cart smartly:\n\n🔥 Active Promos & Deals:\n${promoBullets}\n\n📅 Upcoming Sale Dates:\n${eventBullets}${cta}${disclaimer}${affiliateNote}${linkLine}${signOff}${tags}`;
         }
 
         const isEvent = item.kind === 'event';
@@ -1589,15 +1627,15 @@
           : '\n🎟️ How to claim: Claim directly in the Shopee PH app before checkout';
 
         if (tone === 'taglish') {
-          return `${isEvent ? '📅 MARK YOUR CALENDAR!' : '🔥 SHOPEE PH PROMO ALERT!'} 🧡\n\n${item.title}\n✨ ${item.discountText}${item.minSpend ? ` (${item.minSpend})` : ''}\n${item.description || ''}${codeHint}\n⏰ Valid: ${item.validUntil || 'Check app'}${cta}${disclaimer}${linkLine}${signOff}${tags}`;
+          return `${isEvent ? '📅 MARK YOUR CALENDAR!' : '🔥 SHOPEE PH PROMO ALERT!'} 🧡\n\n${item.title}\n✨ ${item.discountText}${item.minSpend ? ` (${item.minSpend})` : ''}\n${item.description || ''}${codeHint}\n⏰ Valid: ${item.validUntil || 'Check app'}${cta}${disclaimer}${affiliateNote}${linkLine}${signOff}${tags}`;
         }
         if (tone === 'short') {
           return `⚡ ${item.badge || 'ALERT'}: ${item.title}\n${item.discountText}${item.minSpend ? ` · ${item.minSpend}` : ''}\nValid: ${item.validUntil || 'TBD'}${includeLink ? `\n🔗 ${link}` : ''}${includeDisclaimer ? '\n*Verify terms at checkout.' : ''}${includeHashtags ? '\n#ShopeePH #PromoAlertPH' : ''}${signOff}`;
         }
         if (tone === 'detailed') {
-          return `📌 ${isEvent ? 'Upcoming Shopee PH Event Guide' : 'Verified Shopee PH Promo Breakdown'}\n\n🛍️ Promo: ${item.title}\n💸 Benefit: ${item.discountText}\n📋 Requirement: ${item.minSpend || 'Check app terms'}\n🗂️ Category: ${item.category}\n⏰ Validity: ${item.validUntil || 'Check app'}${codeHint}\n\n💡 Details:\n${item.description || 'Check the official promo page for full mechanics and eligible shops.'}\n\n🧠 Smart Checkout Tip:\nAdd your needs to cart ahead of time and compare final totals after shipping + stacked vouchers.${cta}${disclaimer}${linkLine}${signOff}${tags}`;
+          return `📌 ${isEvent ? 'Upcoming Shopee PH Event Guide' : 'Verified Shopee PH Promo Breakdown'}\n\n🛍️ Promo: ${item.title}\n💸 Benefit: ${item.discountText}\n📋 Requirement: ${item.minSpend || 'Check app terms'}\n🗂️ Category: ${item.category}\n⏰ Validity: ${item.validUntil || 'Check app'}${codeHint}\n\n💡 Details:\n${item.description || 'Check the official promo page for full mechanics and eligible shops.'}\n\n🧠 Smart Checkout Tip:\nAdd your needs to cart ahead of time and compare final totals after shipping + stacked vouchers.${cta}${disclaimer}${affiliateNote}${linkLine}${signOff}${tags}`;
         }
-        return `🧡 ${isEvent ? 'Heads-up, Shoppers!' : 'Worth Checking Out:'} ${item.title}\n\n✨ Offer: ${item.discountText}${item.minSpend ? ` (${item.minSpend})` : ''}\n${item.description || ''}${codeHint}\n⏰ Valid until: ${item.validUntil || 'Check app for latest timing'}${cta}${disclaimer}${linkLine}${signOff}${tags}`;
+        return `🧡 ${isEvent ? 'Heads-up, Shoppers!' : 'Worth Checking Out:'} ${item.title}\n\n✨ Offer: ${item.discountText}${item.minSpend ? ` (${item.minSpend})` : ''}\n${item.description || ''}${codeHint}\n⏰ Valid until: ${item.validUntil || 'Check app for latest timing'}${cta}${disclaimer}${affiliateNote}${linkLine}${signOff}${tags}`;
       }
 
       function getFbOpts() {
@@ -1605,7 +1643,8 @@
           disclaimer: document.getElementById('fbOptDisclaimer').checked,
           cta: document.getElementById('fbOptCta').checked,
           hashtags: document.getElementById('fbOptHashtags').checked,
-          link: document.getElementById('fbOptLink').checked
+          link: document.getElementById('fbOptLink').checked,
+          affiliate: document.getElementById('fbOptAffiliate').checked
         };
       }
 
@@ -1700,7 +1739,7 @@
           btn.addEventListener('click', () => {
             const it = getAllFbItems().find(x => x.id === btn.dataset.qCopy);
             if (!it) return;
-            const text = generateFbCaption(it, state.fbDefaultTone || 'trustworthy', { disclaimer: true, cta: true, hashtags: true, link: true });
+            const text = generateFbCaption(it, state.fbDefaultTone || 'taglish', { disclaimer: true, cta: true, hashtags: true, link: true, affiliate: true });
             copyText(text, `Ready-to-post caption for "${it.title}" copied!`);
           });
         });
@@ -2142,6 +2181,9 @@
       document.getElementById('fbPageNameInput').value = state.fbPageName;
       document.getElementById('fbDefaultLinkInput').value = state.fbDefaultLink;
       document.getElementById('fbDefaultToneSelect').value = state.fbDefaultTone;
+      document.getElementById('copyPinnedCommentBtn').addEventListener('click', () => {
+        copyText(document.getElementById('pinnedFollowCommentText').innerText, 'Pinned follow comment copied!');
+      });
 
       document.getElementById('fbPageNameInput').addEventListener('input', e => {
         state.fbPageName = e.target.value;
@@ -2190,7 +2232,7 @@
         });
       });
 
-      ['fbOptDisclaimer', 'fbOptCta', 'fbOptHashtags', 'fbOptLink'].forEach(id => {
+      ['fbOptDisclaimer', 'fbOptCta', 'fbOptHashtags', 'fbOptLink', 'fbOptAffiliate'].forEach(id => {
         document.getElementById(id).addEventListener('change', refreshFbModalContent);
       });
 
